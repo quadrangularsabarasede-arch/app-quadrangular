@@ -519,7 +519,7 @@ function vAvisos(){
 }
 function vPerfil(){
   const p=eu(),meus=S.vinculos.filter(v=>v.pessoa===p.id);
-  let h=`<div class="card"><b style="font-size:18px">${esc(p.nome)}</b><div class="sub">${esc(papelDe(p))}</div></div>
+  let h=`<div class="card"><b style="font-size:18px">${esc(p.nome)}</b><div class="sub">${esc(papelDe(p))}${p.tel?" · "+esc(p.tel):""}</div><div class="gap"><button class="btn s p" data-a="editarPerfil">Editar nome e telefone</button></div></div>
   <h2>O que você pode fazer</h2><div class="card">${pastor()?'<div class="sub">Você é da liderança geral: vê tudo, marca compromissos da igreja, cria ministérios, define líderes e libera funções.</div>':(meus.length?meus.map(v=>{const l=Object.keys(PERMS).filter(k=>v.perms[k]);return `<div class="linha"><div class="row"><b>${esc(nomeMin(v.min))}</b><span class="tag ${v.funcao==='lider'?'l':''}">${v.status==='pendente'?'Aguardando':tipoDe(v)}</span></div><div class="sub">${v.status==='pendente'?'O líder ainda não aprovou seu pedido.':(l.length?l.map(k=>PERMS[k]).join(' · '):'Ver a agenda, ver a equipe e responder à escala.')}</div></div>`}).join(''):'<div class="sub">Você ainda não participa de nenhum ministério. Abra a aba Ministérios e peça para entrar.</div>')}</div>`;
   if(pastor()){
     const pend=S.pessoas.filter(x=>x.status==='pendente');
@@ -594,6 +594,8 @@ const A={
   reset:()=>{S=seed();S.reps=[];toast('Dados de exemplo carregados.')},
   pedeZerar:()=>{sheet(`<h2>Apagar tudo?</h2><p style="margin:10px 0">Pessoas, ministérios, compromissos, avisos e músicas somem deste aparelho. O app volta ao início, pedindo a primeira conta.</p><div class="gap"><button class="btn x" data-a="zerar">Apagar tudo</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
   zerar:()=>{S=vazio();fechar();toast('App vazio.')},
+  editarPerfil:()=>{const p=eu();sheet(`<h2>Seus dados</h2><label class="f">Nome</label><input type="text" id="pfN" value="${esc(p.nome)}" autocomplete="name"><label class="f">Telefone</label><input type="tel" id="pfT" value="${esc(p.tel||'')}" autocomplete="tel" inputmode="tel"><div class="gap"><button class="btn g w" data-a="salvarPerfil">Salvar</button><button class="btn s w" data-a="fechar">Cancelar</button></div>`);return true},
+  salvarPerfil:()=>{const p=eu(),n=$('#pfN').value.trim();if(!n){toast('Escreva seu nome.');return true}p.nome=n;p.tel=$('#pfT').value.trim();fechar();toast('Dados atualizados.')},
   tab:({t})=>{U.tab=t;U.min=null;U.lista=false;U.aberto=null;window.scrollTo(0,0)},
   dia:x=>{U.dia=x.d},
   modo:({m})=>{U.modo=m;U.mes=0;U.dia=d(0)},
