@@ -239,3 +239,9 @@ create policy apagar on public.escalado for delete to authenticated using (eu_re
 
 create policy criar on public.aviso for insert to authenticated with check (autor=auth.uid() and eu_pode('avisos',min));
 create policy apagar on public.aviso for delete to authenticated using (eu_pastor() or autor=auth.uid());
+
+-- ---------- permissões de acesso pela API ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.ministerio to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on all functions in schema public to anon, authenticated;
