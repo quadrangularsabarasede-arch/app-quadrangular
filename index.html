@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrangular</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quadrangular">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--preto:#0A0A0A;--elev:#161616;--graf:#2A2A2A;--cinza:#A3A09A;--branco:#F5F3EE;--verm:#D7262E;--amar:#F2B61F;--azul:#2F7DE1;--roxo:#7A3EB8;
+--pri:var(--branco);--bg:var(--preto);--card:var(--elev);--tx:var(--branco);--tx2:var(--cinza);--linha:var(--graf);--ok:var(--branco);--no:#F0626A;--fora:#000;--avtx:#E9D9A8;--c:var(--branco);
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--fora);color:var(--tx);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px}
+header{background:color-mix(in srgb,var(--preto) 92%,transparent);backdrop-filter:blur(10px);color:var(--tx);padding:14px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--linha)}
+header>div{flex:1;min-width:0}
+header small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+header b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+header b i,.login h1 i,.agora>b i{font-style:italic}
+.marca{width:34px;height:34px;flex-shrink:0;overflow:visible}
+.marca circle{filter:drop-shadow(0 0 3px currentColor)}
+.av{width:40px;height:40px;border-radius:50%;border:1px solid var(--graf);background:var(--elev);color:var(--tx);font-family:var(--serif);font-size:20px}
+main{padding:14px 16px}
+h2{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15;margin:22px 0 10px}
+h2:first-child{margin-top:4px}
+.sub{color:var(--tx2);font-size:13px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 8px;border-radius:99px;border:1px solid var(--linha);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 1px var(--c)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;border:1px solid var(--linha);color:var(--tx2);white-space:nowrap}
+.tag.l{border-color:color-mix(in srgb,var(--amar) 45%,transparent);color:var(--amar)}.tag.ok{border-color:color-mix(in srgb,var(--branco) 45%,transparent);color:var(--branco)}.tag.no{border-color:color-mix(in srgb,var(--no) 50%,transparent);color:var(--no)}
+.oc{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:13px}
+.oc:last-child{border:0}.oc b{min-width:92px}.oc em{color:var(--tx2);font-style:normal}
+.hora{color:var(--tx);min-width:62px;text-align:center;font-family:var(--mono)}
+.hora b{display:block;font-size:18px;font-weight:500;line-height:1.2}.hora small{font-size:10px;color:var(--tx2);letter-spacing:.04em}
+.onde{font-size:13px;margin:4px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--tx2)}
+.agora{position:relative;overflow:hidden;border:1px solid var(--linha);border-radius:18px;padding:18px 16px;margin-bottom:10px;background:radial-gradient(260px 170px at 100% 0%,color-mix(in srgb,var(--c) 42%,transparent),transparent 70%),var(--elev)}
+.agora::before,.agora::after{content:"";position:absolute;background:color-mix(in srgb,var(--branco) 09%,transparent);pointer-events:none}
+.agora::before{right:44px;top:0;bottom:0;width:1px}.agora::after{left:0;right:0;top:40px;height:1px}
+.agora>*{position:relative;z-index:1}
+.agora small,.voce small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--tx2)}
+.agora>b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin-top:12px}
+.agora button{display:block;color:var(--tx);text-align:left;margin-top:12px;width:100%}
+.agora button b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.08}.agora button span{font-size:13px;color:var(--tx2)}
+.agora .seg{margin-top:14px;padding-top:10px;border-top:1px solid var(--linha);font-size:13px;color:var(--tx2)}.agora .seg b{color:var(--tx);font-weight:500}
+.voce{border-color:color-mix(in srgb,var(--branco) 35%,transparent)}.voce>b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;margin-top:6px}
+.seletor{display:flex;background:var(--elev);border:1px solid var(--linha);border-radius:12px;padding:4px;margin:14px 0 4px}
+.seletor button{flex:1;padding:9px;border-radius:9px;font-weight:500;font-size:14px;color:var(--tx2)}
+.seletor button.on{background:var(--branco);color:var(--preto)}
+.diat{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);margin:20px 0 8px}
+.diat.hj{color:var(--tx)}
+.livre{color:var(--tx2);font-size:13px;padding:10px 14px;border:1px dashed var(--graf);border-radius:12px}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grade small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--tx2);text-transform:uppercase}
+.cel{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid transparent}
+.cel b{font-family:var(--mono);font-size:13px;font-weight:400}.cel span{display:flex;gap:2px;height:6px}
+.cel i{width:5px;height:5px;border-radius:50%;box-shadow:0 0 6px 1px var(--c);background:var(--c)}
+.cel.hj{border-color:var(--cinza)}.cel.on{background:var(--branco);color:var(--preto)}.cel.on i{box-shadow:0 0 0 1px color-mix(in srgb,var(--preto) 55%,transparent)}
+.ev{display:flex;gap:12px;position:relative;overflow:hidden;background:radial-gradient(150px 90px at 0% 50%,color-mix(in srgb,var(--c) 30%,transparent),transparent 72%),var(--card)}
+.ev::before,.area::before,.minc::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--c);box-shadow:0 0 12px 1px var(--c)}
+.ev h3{font-size:15px;font-weight:600}
+.minc{position:relative;overflow:hidden;background:radial-gradient(200px 110px at 0% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 72%),var(--card)}
+.minc>.row>b{font-family:var(--serif);font-weight:400;font-size:26px!important;line-height:1.1}
+.btn{background:var(--branco);color:var(--preto);padding:11px 16px;border-radius:10px;font-weight:600;min-height:44px}
+.btn.s{background:var(--graf);color:var(--tx)}.btn.p{padding:6px 11px;font-size:13px;min-height:34px}
+.btn.x{background:transparent;border:1px solid color-mix(in srgb,var(--no) 50%,transparent);color:var(--no)}.btn.g{background:var(--branco);color:var(--preto)}
+.btn.w{width:100%}
+.fab{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--branco);color:var(--preto);font-weight:600;padding:13px 22px;border-radius:99px;box-shadow:0 0 28px color-mix(in srgb,var(--branco) 22%,transparent),0 6px 16px rgba(0,0,0,.6);z-index:6;white-space:nowrap}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:color-mix(in srgb,var(--preto) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--linha);display:flex;z-index:7}
+nav button{flex:1;padding:10px 0 11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);position:relative}
+nav button span{display:block;height:24px;margin-bottom:3px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--tx)}
+nav button.on::before{content:"";position:absolute;top:-1px;left:50%;width:22px;height:1px;transform:translateX(-50%);background:var(--branco);box-shadow:0 0 10px 1px var(--branco)}
+label.f{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin:14px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=tel],select,textarea{width:100%;padding:11px;border:1px solid var(--graf);border-radius:10px;background:var(--preto);color:var(--tx);font-size:16px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cinza)}
+.tg{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px}
+.tg input{width:20px;height:20px;accent-color:var(--branco)}
+#sheet{display:none}
+#sheet.on{display:block;position:fixed;inset:0;z-index:20}
+#sheet .fundo{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+#sheet .box{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;max-height:90vh;overflow:auto;background:var(--elev);border:1px solid var(--linha);border-bottom:0;border-radius:18px 18px 0 0;padding:20px 16px 24px}
+#sheet h2{font-size:27px;margin:0 0 6px}
+.erro{border:1px solid color-mix(in srgb,var(--no) 50%,transparent);color:var(--no);padding:10px;border-radius:10px;margin-top:12px;font-size:14px;font-weight:500}
+.aviso{border:1px solid color-mix(in srgb,var(--amar) 35%,transparent);color:var(--avtx);padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:13px}
+#toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:var(--branco);color:var(--preto);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90%}
+#toast.on{opacity:1}
+.login{padding:44px 22px;background:radial-gradient(340px 260px at 100% 0%,rgba(122,62,184,.28),transparent 70%)}
+.logo{width:76px;height:76px;margin:0 0 18px;display:block}
+.logo .marca{width:76px;height:76px}
+.login h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.login .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);margin-bottom:10px}
+.login p.sub{margin:8px 0 24px}
+.area{position:relative;padding:4px 0 4px 14px;margin:16px 0}
+.area::before{top:4px;bottom:4px}
+.escal{font-size:14px;margin-top:6px}
+.linha{padding:10px 0;border-bottom:1px solid var(--linha)}
+.linha:last-child{border:0}
+.gap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.painel{background:var(--preto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin-top:8px}
+.vazio{text-align:center;color:var(--tx2);padding:26px 10px;font-size:14px}
+.volta{color:var(--tx2);font-weight:500;margin-bottom:10px;padding:6px 0}
+.marca path{stroke:var(--branco)}
+.tm{width:40px;height:40px;border-radius:50%;border:1px solid var(--graf);background:var(--elev);color:var(--tx);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.login .tm{position:absolute;top:18px;right:18px}.login{position:relative}
+:root[data-tema=claro]{color-scheme:light;--preto:#F5F3EE;--elev:#FDFCF9;--graf:#DAD6CC;--cinza:#6A675F;--branco:#0A0A0A;--verm:#B81F26;--amar:#A9770A;--azul:#1F5FB8;--roxo:#5E2E94;--no:#B81F26;--fora:#E4E1D9;--avtx:#5E4708}
+:root[data-tema=claro] body::after{filter:invert(1);opacity:.05}
+:root[data-tema=claro] .fab{box-shadow:0 6px 16px rgba(0,0,0,.25)}
+:root[data-tema=claro] .ev{background:radial-gradient(150px 90px at 0% 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 72%),var(--card)}
+:root[data-tema=claro] .agora{background:radial-gradient(260px 170px at 100% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--elev)}
+:root[data-tema=claro] .minc{background:radial-gradient(200px 110px at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 72%),var(--card)}
+.lr{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:50px;cursor:pointer;}.lr input{width:20px;height:20px;accent-color:var(--branco);flex-shrink:0}.lr b{flex:1;font-weight:500}.lr{border-bottom:1px solid var(--linha)}
+.lr:last-child{border:0}.lr .tg{flex:0 0 auto;padding:6px 0}
+.lr select{flex:1;min-width:0;padding:8px 9px;font-size:14px;background:var(--elev)}
+.lr:has(.fAr:not(:checked)) select{display:none}
+.nota{font-size:13px;margin-top:8px;padding:7px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amar) 40%,transparent);color:var(--avtx)}
+.nota b{font-weight:600}.nota.no{border-color:color-mix(in srgb,var(--no) 50%,transparent);color:var(--no)}.nota.ok{border-color:var(--linha);color:var(--tx2)}
+.lr input[type=text]{width:auto;height:auto;flex:1;min-width:0;padding:8px 9px;font-size:14px;background:var(--elev)}
+.lr:has(.fEq:not(:checked)) input[type=text]{display:none}
+/* topo sem barra + menu em ilha flutuante (proposta 1, aprovada em 30/11) */
+header{position:static;background:none;backdrop-filter:none;border:0;padding:22px 16px 6px;align-items:flex-end}
+header>div{flex:1}
+header b{display:block;font-size:36px;line-height:1.05;margin-top:4px}
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:7;padding:0 14px 14px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.dock>*{pointer-events:auto}
+.dock nav{position:static;transform:none;max-width:none;width:auto;flex:1;min-width:0;justify-content:space-between;align-items:center;padding:6px;border-radius:99px;border:1px solid var(--graf);background:color-mix(in srgb,var(--elev) 94%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+nav button{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+nav button span{margin:0;height:22px}
+nav button em{display:none;font-style:normal}
+nav button.on{width:auto;padding:0 15px 0 12px;background:var(--graf)}
+nav button.on em{display:inline}
+nav button.on::before{display:none}
+.dock .fab{position:static;transform:none;width:56px;height:56px;padding:0;flex-shrink:0;font-size:28px;font-weight:300;line-height:1}
+#app{padding-bottom:96px}
+:root[data-tema=claro] .dock nav{box-shadow:0 8px 22px rgba(0,0,0,.14)}
+/* cards resumidos da Escala: o card inteiro abre o compromisso */
+.res{cursor:pointer;padding:12px 14px}
+.res .sub{margin-top:2px}
+.hr{font-family:var(--mono);font-size:12px;color:var(--tx2);white-space:nowrap}
+.lds{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ld{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 8px;border:1px solid var(--linha);border-radius:99px}
+.ld i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.ld em{font-style:normal;color:var(--tx2)}
+.ld.pe{border-style:dashed;color:var(--tx2)}
+.ld.no{color:var(--no);border-color:color-mix(in srgb,var(--no) 50%,transparent)}.ld.no em{color:var(--no)}
+.res .nota{border:0;padding:0;margin-top:7px}
+.sts{display:block;font-size:12px;color:var(--tx2);margin-top:1px}
+.tom{font-family:var(--mono);font-size:12px;border:1px solid var(--linha);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.cifra{font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre;overflow-x:auto}
+pre.cifra{border:1px solid var(--linha);border-radius:10px;padding:12px;background:var(--preto);margin:0}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+<script>
+/* BANCO DE VERDADE: com os dois campos preenchidos o app usa o Supabase (login e dados compartilhados).
+   Vazios = modo protótipo, que salva só neste aparelho. A chave "anon/publishable" é pública por natureza. */
+const SUPA={url:'',key:''};
+const REAL=!!(SUPA.url&&SUPA.key);
+const KEY='igreja-prototipo-v3';
+const PERMS={agenda:'Criar e editar compromissos',escala:'Montar escalas',membros:'Aprovar e remover pessoas',avisos:'Publicar avisos',delegar:'Liberar funções para liderados'};
+const DS=['dom','seg','ter','qua','qui','sex','sáb'];
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return iso(x)};
+const prox=dow=>{for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()+i);if(x.getDay()===dow)return i}return 0};
+const uid=()=>'x'+Math.random().toString(36).slice(2,9);
+const fmt=s=>{const x=new Date(s+'T12:00');return DS[x.getDay()]+', '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+function seed(){
+  const todas=()=>({agenda:true,escala:true,membros:true,avisos:true,delegar:true});
+  const nada=()=>({agenda:false,escala:false,membros:false,avisos:false,delegar:false});
+  const V=(pessoa,min,funcao,extra)=>({pessoa,min,funcao,status:'ativo',perms:Object.assign(funcao==='lider'?todas():nada(),extra||{})});
+  const dom=prox(0),qua=prox(3),sab=prox(6);
+  const E=(titulo,min,dia,ini,fim,espaco,areas,obs)=>({id:uid(),titulo,min,data:d(dia),ini,fim,espaco,obs:obs||'',areas:(areas||[]).map(([m,resp,eq,st])=>({min:m,resp,status:st||'pendente',equipe:(eq||[]).map(([pessoa,funcao,status])=>({pessoa,funcao,status:status||'pendente'}))}))});
+  return {eu:null,demo:true,
+    pessoas:[
+      {id:'p1',nome:'Pr. João Almeida',papel:'pastor',status:'ativo'},
+      {id:'p2',nome:'Pra. Marta Almeida',papel:'pastor',status:'ativo'},
+      {id:'p3',nome:'Lucas Ferreira',papel:'membro',status:'ativo'},
+      {id:'p4',nome:'Ana Souza',papel:'membro',status:'ativo'},
+      {id:'p5',nome:'Pedro Lima',papel:'membro',status:'ativo'},
+      {id:'p6',nome:'Carla Dias',papel:'membro',status:'ativo'},
+      {id:'p7',nome:'Rafael Costa',papel:'membro',status:'ativo'},
+      {id:'p8',nome:'Bia Martins',papel:'membro',status:'ativo'},
+      {id:'p9',nome:'Tiago Rocha',papel:'membro',status:'ativo'},
+      {id:'p10',nome:'Sara Nunes',papel:'membro',status:'ativo'},
+      {id:'p11',nome:'Davi Moreira',papel:'membro',status:'ativo'},
+      {id:'p12',nome:'Júlia Prado',papel:'membro',status:'pendente'}],
+    ministerios:[
+      {id:'m1',nome:'Louvor',cor:'#7c3aed',desc:'Música e adoração nos cultos'},
+      {id:'m2',nome:'Kids',cor:'#e07b00',desc:'Ministério infantil'},
+      {id:'m3',nome:'Mídia',cor:'#0e7490',desc:'Som, projeção, transmissão e redes'},
+      {id:'m4',nome:'Recepção',cor:'#be185d',desc:'Acolhimento e organização do templo'}],
+    vinculos:[
+      V('p3','m1','lider'),V('p4','m2','lider'),V('p5','m3','lider',{delegar:false}),V('p6','m4','lider'),
+      V('p7','m1','membro'),V('p8','m1','membro',{escala:true}),V('p8','m3','membro'),V('p9','m3','membro'),
+      V('p10','m2','membro'),V('p11','m4','membro'),
+      {pessoa:'p12',min:'m1',funcao:'membro',status:'pendente',perms:nada()}],
+    setores:[
+      {id:'s1',min:'m1',nome:'Vocal',resp:'p8',membros:['p8','p3']},
+      {id:'s2',min:'m1',nome:'Banda',resp:'p7',membros:['p7','p3','p8']},
+      {id:'s3',min:'m3',nome:'Som',resp:'p9',membros:['p9']},
+      {id:'s4',min:'m3',nome:'Projeção',resp:null,membros:['p8']}],
+    ferr:[{min:'m1',tipo:'musicas'}],
+    musicas:[
+      {id:'u1',min:'m1',titulo:'Grandioso és Tu',artista:'Hino tradicional',tom:'G',link:'',cifra:'Intro:  G  C  G  D\n\nVerso:  G  C  G\n        G  D  G\n\nRefrão: G  C  G\n        Em  D  G'},
+      {id:'u2',min:'m1',titulo:'Santo, Santo, Santo',artista:'Hino tradicional',tom:'D',link:'',cifra:'Intro:  D  Bm  G  A\n\nVerso:  D  Bm  A  D\n        G  D  A\n\nFinal:  G  A  D'},
+      {id:'u3',min:'m1',titulo:'Castelo Forte',artista:'Hino tradicional',tom:'C',link:'',cifra:''}],
+    espacos:['Templo','Salão','Sala 1','Sala Kids','Estúdio'],
+    eventos:[
+      E('Culto de celebração','geral',dom,'10:00','12:00','Templo',[['m1','p3',[['p7','Violão'],['p8','Voz','ok']],'ok'],['m3','p5',[['p9','Som','ok'],['p8','Projeção']],'ok'],['m4','p6',[['p11','Porta','ok']]],['m2','p4',[['p10','Professora']],'ok']]),
+      E('Culto da noite','geral',dom,'19:30','21:00','Templo',[['m1','p3',[['p7','Violão']]],['m3','p5',[['p9','Som']],'ok'],['m4','p4',[]]]),
+      E('Ensaio do louvor','m1',0,'17:00','19:00','Templo',[['m1','p3',[['p7','Violão','ok'],['p8','Voz']],'ok']],'Repertório novo de domingo.'),
+      E('Culto de oração','geral',qua,'19:30','21:00','Templo',[['m1','p3',[]],['m4','p6',[],'ok']]),
+      E('Reunião de professores','m2',qua,'18:00','19:00','Sala Kids',[['m2','p4',[['p10','Participa']],'ok']]),
+      E('Gravação de conteúdo','m3',sab,'14:00','16:00','Estúdio',[['m3','p5',[['p9','Câmera'],['p8','Apoio']],'ok']]),
+      E('Reunião de líderes','geral',sab,'09:00','10:30','Sala 1',[['m1','p3',[],'ok'],['m2','p4',[]],['m3','p5',[],'ok'],['m4','p6',[]]])],
+    avisos:[
+      {id:uid(),min:'geral',texto:'Santa Ceia no próximo domingo. Todos os ministérios chegam 40 minutos antes.',autor:'p1',data:d(0)},
+      {id:uid(),min:'m1',texto:'Repertório de domingo já está no grupo. Estudem antes do ensaio.',autor:'p3',data:d(0)}]};
+}
+let S;if(!REAL)try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+/* o app começa vazio; os dados de exemplo só entram se alguém pedir no Perfil */
+const vazio=()=>({eu:null,pessoas:[],ministerios:[],vinculos:[],setores:[],ferr:[],musicas:[],reps:[],espacos:[],eventos:[],avisos:[]});
+if(!S||!S.pessoas)S=vazio();
+if(!S.setores)S.setores=seed().setores.filter(x=>S.ministerios.some(m=>m.id===x.min));
+/* setor só guarda quem continua ativo no ministério */
+if(!S.ferr){const z=seed();S.ferr=z.ferr.filter(x=>S.ministerios.some(m=>m.id===x.min));S.musicas=z.musicas.filter(x=>S.ministerios.some(m=>m.id===x.min))}
+if(!S.musicas)S.musicas=[];
+S.musicas.forEach(x=>{if(x.link&&!x.video)x.video=x.link;delete x.link});
+const LKS=[['letra','Letra'],['cifraLink','Cifra'],['audio','Áudio'],['video','Vídeo']];
+const lkOk=v=>/^https?:\/\//i.test(v||'');
+const lkArruma=v=>{v=(v||'').trim();return v&&!lkOk(v)?'https://'+v:v};
+const BUSCA={yt:['YouTube','https://www.youtube.com/results?search_query='],cifra:['Cifra Club','https://www.cifraclub.com.br/?q='],letra:['Letras','https://www.letras.mus.br/?q=']};
+if(!S.reps){S.reps=[];const e0=S.eventos.filter(e=>e.areas.some(a=>a.min==='m1')).sort((a,b)=>(a.data+a.ini).localeCompare(b.data+b.ini))[0];if(e0&&S.musicas.some(x=>x.id==='u1')&&S.musicas.some(x=>x.id==='u2'))S.reps.push({ev:e0.id,min:'m1',itens:[{mus:'u1',tom:'G'},{mus:'u2',tom:'E'}]})}
+/* ferramentas: o líder geral liga em cada ministério */
+const FERR={musicas:{nome:'Músicas e repertório',desc:'Banco de músicas com tom, cifra e link, e o repertório de cada compromisso.'}};
+const temFerr=(m,k)=>S.ferr.some(x=>x.min===m&&x.tipo===k);
+const MU=id=>S.musicas.find(x=>x.id===id);
+const repDe=(ev,m)=>S.reps.find(r=>r.ev===ev&&r.min===m);
+const limpaFerr=()=>{const tem=m=>S.ministerios.some(x=>x.id===m);S.ferr=S.ferr.filter(x=>tem(x.min));S.musicas=S.musicas.filter(x=>tem(x.min));S.reps=S.reps.filter(r=>tem(r.min)&&S.eventos.some(e=>e.id===r.ev));S.reps.forEach(r=>r.itens=r.itens.filter(i=>MU(i.mus)))};
+const limpaSet=()=>{limpaFerr();S.setores=S.setores.filter(x=>S.ministerios.some(m=>m.id===x.min));S.setores.forEach(x=>{const ok=p=>S.vinculos.some(v=>v.pessoa===p&&v.min===x.min&&v.status==='ativo');x.membros=x.membros.filter(ok);if(x.resp&&!ok(x.resp))x.resp=null})};
+const save=()=>{limpaSet();if(REAL){empurra();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let U={tab:'inicio',dia:d(0),min:null,aberto:null};
+
+/* ---------- regras ---------- */
+const P=id=>S.pessoas.find(p=>p.id===id);
+const M=id=>S.ministerios.find(m=>m.id===id);
+const eu=()=>P(S.eu);
+const pastor=()=>!!eu()&&eu().papel==='pastor'&&eu().status==='ativo';
+const vinc=(p,m)=>S.vinculos.find(v=>v.pessoa===p&&v.min===m);
+const ativo=(p,m)=>{const v=vinc(p,m);return v&&v.status==='ativo'?v:null};
+function pode(perm,m){
+  if(!eu()||eu().status!=='ativo')return false;
+  if(pastor())return true;
+  if(m==='geral')return false;
+  const v=ativo(S.eu,m);if(perm==='agenda'&&v&&v.funcao!=='lider')return false;return !!(v&&v.perms[perm]);
+}
+const minsPode=perm=>S.ministerios.filter(m=>pode(perm,m.id));
+const nomeMin=id=>id==='geral'?'Igreja (geral)':(M(id)?M(id).nome:'—');
+const LUZ=['var(--roxo)','var(--amar)','var(--azul)','var(--verm)'];
+const temaDe=()=>{const p=S.eu&&S.pessoas.find(x=>x.id===S.eu);let t=p&&p.tema;if(!t){try{t=localStorage.getItem('igreja-tema')}catch(e){}}return t==='claro'?'claro':'escuro'};
+const aplicaTema=()=>{document.documentElement.dataset.tema=temaDe()};
+const btTema=()=>`<button class="tm" data-a="tema" aria-label="${temaDe()==='claro'?'Mudar para a versão escura':'Mudar para a versão clara'}" title="${temaDe()==='claro'?'Versão escura':'Versão clara'}"><svg viewBox="0 0 24 24">${temaDe()==='claro'?'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'}</svg></button>`;
+const corMin=id=>{const i=S.ministerios.findIndex(m=>m.id===id);return id==='geral'||i<0?'var(--branco)':LUZ[i%4]};
+const MARCA='<svg class="marca" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M7 15h26" stroke="#F5F3EE" stroke-width="1" fill="none"/><circle cx="12.5" cy="8.5" r="2.3" fill="#D7262E" color="#D7262E"/><circle cx="27.5" cy="8.5" r="2.3" fill="#F2B61F" color="#F2B61F"/><circle cx="12.5" cy="23" r="2.3" fill="#2F7DE1" color="#2F7DE1"/><circle cx="27.5" cy="23" r="2.3" fill="#7A3EB8" color="#7A3EB8"/></svg>';
+const IC={inicio:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',min:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 5.2a3 3 0 0 1 0 5.6M17.5 15.3c2 .6 3.5 2.3 3.5 4.7"/>',escala:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',avisos:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',perfil:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>'};
+const chip=id=>`<span class="chip" style="--c:${corMin(id)}">${esc(nomeMin(id))}</span>`;
+const TIPOS={integrante:'Integrante',voluntario:'Voluntário',auxiliar:'Auxiliar'};
+const tipoV=v=>v.tipo&&TIPOS[v.tipo]?v.tipo:(Object.values(v.perms).some(Boolean)?'auxiliar':'voluntario');
+const tipoDe=v=>v.funcao==='lider'?'Líder':TIPOS[tipoV(v)];
+const papelDe=p=>{if(p.papel==='pastor')return 'Liderança geral';const l=S.vinculos.filter(v=>v.pessoa===p.id&&v.funcao==='lider'&&v.status==='ativo');if(l.length)return 'Líder de '+l.map(v=>nomeMin(v.min)).join(', ');return p.status==='pendente'?'Conta aguardando aprovação':'Voluntário'};
+const conflito=(ev,ignora)=>S.eventos.find(e=>e.id!==ignora&&e.data===ev.data&&e.espaco===ev.espaco&&e.ini<ev.fim&&ev.ini<e.fim);
+const gereSet=m=>pastor()||!!(ativo(S.eu,m)&&ativo(S.eu,m).funcao==='lider');
+const setsDe=(p,m)=>S.setores.filter(x=>x.min===m&&x.membros.includes(p));
+const liderDe=m=>{const v=S.vinculos.find(v=>v.min===m&&v.funcao==='lider'&&v.status==='ativo');return v?v.pessoa:null};
+const ehLider=p=>S.vinculos.some(v=>v.pessoa===p&&v.funcao==='lider'&&v.status==='ativo');
+const podeEsc=a=>!!eu()&&eu().status==='ativo'&&(a.resp===S.eu||(!pastor()&&pode('escala',a.min)));
+const veEquipe=a=>a.resp===S.eu||!!ativo(S.eu,a.min);
+function candidatos(a){
+  const ms=[a.min].concat(pastor()?[]:minsPode('escala').map(m=>m.id));
+  return [...new Set(S.vinculos.filter(v=>v.status==='ativo'&&ms.includes(v.min)).map(v=>v.pessoa))];
+}
+function papeis(e){const r=[];e.areas.forEach(a=>{if(a.resp===S.eu)r.push({m:a.min,r:'1',funcao:'Líder responsável por '+nomeMin(a.min),status:a.status});const x=a.equipe.find(x=>x.pessoa===S.eu);if(x)r.push({m:a.min,r:'',funcao:(x.funcao||'equipe')+' ('+nomeMin(a.min)+')',status:x.status})});return r}
+const nome1=p=>P(p)?P(p).nome.replace(/^Pra?\. /,'').split(' ')[0]:'?';
+function toast(t){const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)}
+function sheet(h){$('#sheet').innerHTML=`<div class="fundo" data-a="fechar"></div><div class="box">${h}</div>`;$('#sheet').className='on'}
+function fechar(){$('#sheet').className='';$('#sheet').innerHTML=''}
+
+/* ---------- telas ---------- */
+const hojeC=()=>{const d=new Date();return ['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]+' · '+String(d.getDate()).padStart(2,'0')+' '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][d.getMonth()]};
+function render(){
+  const a=$('#app');aplicaTema();
+  if(!eu()){a.innerHTML=vLogin();return}
+  const p=eu();
+  const tabs=[['inicio','🗓','Agenda'],['escala','✅','Escala'],['min','👥',pastor()?'Ministérios':'Ministério'],['avisos','📣','Avisos'],['perfil','👤',pastor()?'Gestão':'Perfil']];
+  const corpo={inicio:vInicio,min:vMins,escala:vEscala,avisos:vAvisos,perfil:vPerfil}[U.tab]();
+  a.innerHTML=`<header><div><small>${hojeC()} · ${esc(papelDe(p))}</small><b>Olá, <i>${esc(p.nome.replace(/^Pra?\. /,'').split(' ')[0])}</i></b></div>${btTema()}<button class="av" data-a="tab" data-t="perfil">${esc(p.nome.replace(/^Pra?\. /,'').slice(0,1))}</button></header>
+  <main>${p.status==='pendente'?'<div class="aviso">Sua conta está aguardando aprovação da liderança. Por enquanto você só visualiza a agenda da igreja.</div>':''}${corpo}</main>
+  <div class="dock"><nav>${tabs.map(([t,i,n])=>`<button class="${U.tab===t?'on':''}" data-a="tab" data-t="${t}"><span><svg viewBox="0 0 24 24">${IC[t]}</svg></span><em>${n}</em></button>`).join('')}</nav></div>`;
+  const fb=a.querySelector('.fab');if(fb)a.querySelector('.dock').appendChild(fb);
+}
+function vLogin(){
+  const demo=[['p1','Pastor — vê e libera tudo'],['p3','Líder do Louvor'],['p5','Líder da Mídia (com menos funções)'],['p8','Voluntária com função liberada'],['p7','Voluntário comum'],['p12','Conta nova, aguardando aprovação']];
+  const topo=`<div class="login">${btTema()}<div class="logo">${MARCA}</div><div class="eyebrow">Igreja do Evangelho Quadrangular</div><h1>Ministérios <i>em ordem.</i></h1><p class="sub">Agenda, escalas e avisos da igreja em um só lugar.</p>`;
+  if(REAL)return topo+`<label class="f">E-mail</label><input type="email" id="lE" autocomplete="username" inputmode="email">
+  <label class="f">Senha</label><input type="password" id="lS" autocomplete="current-password">
+  <div id="erroL"></div>
+  <div class="gap"><button class="btn w" data-a="logar">Entrar</button><button class="btn s w" data-a="criarConta">Criar conta nova</button></div>
+  <div class="gap"><button class="btn s w" data-a="esqueci">Esqueci a senha</button></div></div>`;
+  if(!S.demo)return topo+(S.pessoas.length?`<div class="aviso">Protótipo de teste. Toque em uma conta para entrar como ela. No app real aqui entra e-mail e senha.</div>
+  ${S.pessoas.map(p=>`<button class="card row" data-a="entrar" data-id="${p.id}"><div><b>${esc(p.nome)}</b><div class="sub">${p.status==='pendente'?'Conta nova, aguardando aprovação':esc(papelDe(p))}</div></div><span>›</span></button>`).join('')}
+  <div class="gap"><button class="btn w" data-a="criarConta">Criar conta nova</button></div></div>`:`<div class="aviso">O app está vazio. A primeira conta criada vira a liderança geral e já entra aprovada. As próximas entram como voluntárias e esperam aprovação.</div>
+  <div class="gap"><button class="btn w" data-a="criarConta">Criar a primeira conta</button></div></div>`);
+  return topo+`
+  <div class="aviso">Protótipo de teste. Escolha um perfil para ver o app com os olhos de cada nível. No app real aqui entra e-mail e senha.</div>
+  ${demo.filter(([id])=>P(id)).map(([id,t])=>`<button class="card row" data-a="entrar" data-id="${id}"><div><b>${esc(P(id).nome)}</b><div class="sub">${t}</div></div><span>›</span></button>`).join('')}
+  <label class="f">Entrar como outra pessoa</label><select id="outro"><option value="">Escolher…</option>${S.pessoas.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select>
+  <div class="gap"><button class="btn w" data-a="criarConta">Criar conta nova</button></div></div>`;
+}
+function cardEv(e){
+  const rs=e.areas.filter(a=>a.resp).map(a=>e.areas.length>1||e.min==='geral'?`${nome1(a.resp)} (${nomeMin(a.min)})`:nome1(a.resp));
+  const quem=rs.length?(rs.slice(0,3).join(', ')+(rs.length>3?` e mais ${rs.length-3}`:'')):'ninguém definido ainda';
+  return `<button class="card ev" style="--c:${corMin(e.min)}" data-a="ev" data-id="${e.id}"><div class="hora"><b>${e.ini}</b><small>até ${e.fim}</small></div><div style="flex:1"><h3>${esc(e.titulo)}${e.serie?' <span class="tag">↻ Rotina</span>':''}</h3><div class="onde">${esc(e.espaco)} ${chip(e.min)}</div><div class="sub">${rs.length>1?'Líderes responsáveis':'Líder responsável'}: ${esc(quem)}</div></div></button>`;
+}
+const DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ordEv=(a,b)=>(a.data+a.ini).localeCompare(b.data+b.ini);
+const quando=e=>(e.data===d(0)?'hoje':e.data===d(1)?'amanhã':fmt(e.data))+' às '+e.ini;
+function vAgora(){
+  const h=d(0),n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  const rol=S.eventos.filter(e=>e.data===h&&e.ini<=hm&&hm<e.fim).sort(ordEv);
+  const prox=S.eventos.filter(e=>e.data>h||(e.data===h&&e.ini>hm)).sort(ordEv)[0];
+  const meu=S.eventos.filter(e=>(e.data>h||(e.data===h&&e.fim>hm))&&papeis(e).length).sort(ordEv)[0];
+  let h1=`<div class="agora" style="--c:${rol.length?corMin(rol[0].min):'#2F7DE1'}"><small>AGORA NA IGREJA</small>${rol.length?rol.map(e=>`<button data-a="ev" data-id="${e.id}"><b>${esc(e.espaco)} ocupado até ${e.fim}</b><span>${esc(e.titulo)} · ${esc(nomeMin(e.min))}</span></button>`).join(''):'<b>Igreja <i>livre</i> agora</b>'}${prox?`<div class="seg">A seguir: <b>${esc(prox.titulo)}</b>, ${quando(prox)}, ${esc(prox.espaco)}</div>`:''}</div>`;
+  if(meu){const x=papeis(meu)[0];h1+=`<button class="card voce" data-a="ev" data-id="${meu.id}"><div class="row"><small>SEU PRÓXIMO COMPROMISSO</small>${stTag(x.status)}</div><b>${esc(meu.titulo)}</b><div class="sub">${quando(meu)} · ${esc(meu.espaco)} · ${esc(x.funcao)}</div></button>`}
+  return h1;
+}
+function vInicio(){
+  const mes=U.modo==='mes',cria=pastor()||minsPode('agenda').length;
+  let corpo='';
+  if(!mes){
+    corpo=[...Array(7)].map((_,i)=>d(i)).map((x,i)=>{
+      const dt=new Date(x+'T12:00'),evs=S.eventos.filter(e=>e.data===x).sort(ordEv);
+      const rot=(i===0?'Hoje · ':i===1?'Amanhã · ':'')+DL[dt.getDay()]+', '+dt.getDate()+'/'+(dt.getMonth()+1);
+      return `<div class="diat ${i===0?'hj':''}">${rot}</div>${evs.length?evs.map(cardEv).join(''):'<div class="livre">Nada marcado. Igreja livre.</div>'}`}).join('');
+  }else{
+    const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+(U.mes||0));
+    const y=b.getFullYear(),m=b.getMonth(),nd=new Date(y,m+1,0).getDate();
+    let c=DS.map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(b.getDay());
+    for(let k=1;k<=nd;k++){const x=iso(new Date(y,m,k)),l=S.eventos.filter(e=>e.data===x);c+=`<button class="cel ${x===U.dia?'on':''} ${x===d(0)?'hj':''}" data-a="dia" data-d="${x}"><b>${k}</b><span>${l.slice(0,4).map(e=>`<i style="--c:${corMin(e.min)}"></i>`).join('')}</span></button>`}
+    const evs=S.eventos.filter(e=>e.data===U.dia).sort(ordEv);
+    const oc=S.espacos.map(s=>{const l=evs.filter(e=>e.espaco===s);return `<div class="oc"><b>${esc(s)}</b><span>${l.length?l.map(e=>`${e.ini}–${e.fim} ${esc(nomeMin(e.min))}`).join(' · '):'<em>livre o dia todo</em>'}</span></div>`}).join('');
+    corpo=`<div class="card"><div class="row" style="margin-bottom:8px"><button class="btn s p" data-a="mes" data-n="-1">‹</button><b>${MES[m]} de ${y}</b><button class="btn s p" data-a="mes" data-n="1">›</button></div><div class="grade">${c}</div></div>
+    <div class="diat hj">${fmt(U.dia)}</div>${evs.length?evs.map(cardEv).join(''):'<div class="livre">Nada marcado. Igreja livre.</div>'}
+    <h2>Espaços neste dia</h2><div class="card">${oc}</div>`;
+  }
+  return `${vAgora()}<div class="seletor"><button class="${mes?'':'on'}" data-a="modo" data-m="lista">Próximos 7 dias</button><button class="${mes?'on':''}" data-a="modo" data-m="mes">Mês inteiro</button></div>
+  ${corpo}${cria?'<button class="fab" data-a="novoEv" aria-label="Marcar compromisso" title="Marcar compromisso">+</button>':''}`;
+}
+function vMins(){
+  if(U.min&&M(U.min))return vMin(M(U.min));
+  const meus=S.ministerios.filter(m=>ativo(S.eu,m.id)),outros=S.ministerios.filter(m=>!ativo(S.eu,m.id));
+  if(!pastor()&&meus.length===1&&!U.lista)return vMin(meus[0],true);
+  const cartao=m=>{
+    const vs=S.vinculos.filter(v=>v.min===m.id&&v.status==='ativo');
+    const lid=vs.filter(v=>v.funcao==='lider').map(v=>P(v.pessoa).nome).join(', ')||'sem líder';
+    const meu=vinc(S.eu,m.id);
+    return `<button class="card" style="border-left:4px solid ${m.cor}" data-a="abrirMin" data-id="${m.id}"><div class="row"><b>${esc(m.nome)}</b>${meu?`<span class="tag ${meu.status==='ativo'?'ok':''}">${meu.status==='ativo'?(meu.funcao==='lider'?'Você lidera':'Você participa'):'Pedido enviado'}</span>`:''}</div><div class="sub">${esc(m.desc||'')}</div><div class="sub">Líder: ${esc(lid)} · ${vs.length} pessoas</div></button>`};
+  if(pastor())return `<h2>Ministérios</h2>${S.ministerios.map(cartao).join('')}<button class="btn s w" data-a="novoMin">+ Novo ministério</button>`;
+  return `<h2>${meus.length>1?'Meus ministérios':'Meu ministério'}</h2>${meus.length?meus.map(cartao).join(''):'<div class="vazio">Você ainda não participa de nenhum ministério. Para pedir entrada em um, abra a aba Perfil.</div>'}`;
+}
+function painelPessoa(v){
+  const souP=pastor(),meuV=ativo(S.eu,v.min);
+  const mexe=souP||(meuV&&meuV.perms.delegar&&v.funcao!=='lider'&&v.pessoa!==S.eu);
+  let h='';
+  if(v.funcao!=='lider'&&v.pessoa!==S.eu&&(souP||pode('membros',v.min)))h+=`<label class="f" style="margin-top:0">Tipo na equipe</label><select data-c="tipo" data-p="${v.pessoa}" data-m="${v.min}" style="margin-bottom:10px">${Object.keys(TIPOS).map(k=>`<option value="${k}" ${tipoV(v)===k?'selected':''}>${TIPOS[k]}</option>`).join('')}</select>`;
+  if(mexe){
+    h+='<div class="sub">O que esta pessoa pode fazer neste ministério:</div>'+Object.keys(PERMS).filter(k=>souP||(k!=='delegar'&&meuV.perms[k])).filter(k=>k!=='agenda'||v.funcao==='lider').map(k=>`<label class="tg"><input type="checkbox" data-c="perm" data-p="${v.pessoa}" data-m="${v.min}" data-k="${k}" ${v.perms[k]?'checked':''}><span>${PERMS[k]}</span></label>`).join('');
+  }else{
+    const l=Object.keys(PERMS).filter(k=>v.perms[k]);
+    h+=`<div class="sub">${l.length?'Funções liberadas: '+l.map(k=>PERMS[k].toLowerCase()).join('; ')+'.':'Sem funções liberadas: só visualiza e responde à escala.'}</div>`;
+  }
+  let b='';
+  if(souP)b+=v.funcao==='lider'?`<button class="btn s p" data-a="tirarLider" data-p="${v.pessoa}" data-m="${v.min}">Tirar liderança</button>`:`<button class="btn s p" data-a="lider" data-p="${v.pessoa}" data-m="${v.min}">Tornar líder</button>`;
+  if((souP||(pode('membros',v.min)&&v.funcao!=='lider'))&&v.pessoa!==S.eu)b+=`<button class="btn x p" data-a="remover" data-p="${v.pessoa}" data-m="${v.min}">Remover do ministério</button>`;
+  return `<div class="painel">${h}${b?`<div class="gap">${b}</div>`:''}</div>`;
+}
+function vMusicas(m){
+  const g=gereSet(m.id),mus=S.musicas.filter(x=>x.min===m.id).sort((a,b)=>a.titulo.localeCompare(b.titulo));
+  const prox=S.eventos.filter(e=>e.areas.some(a=>a.min===m.id)&&e.data>=d(0)).sort(ordEv).slice(0,8);
+  let h=`<button class="volta" data-a="fecharFerr">‹ ${esc(m.nome)}</button><div class="card minc" style="--c:${corMin(m.id)}"><b style="font-size:18px">Músicas e repertório</b><div class="sub">Ferramenta do ministério ${esc(m.nome)}</div></div>`;
+  h+=`<h2>Repertório dos compromissos</h2>`+(prox.map(e=>{const r=repDe(e.id,m.id),it=r?r.itens.filter(i=>MU(i.mus)):[];return `<button class="card res" data-a="abrirRep" data-id="${e.id}" data-m="${m.id}"><div class="row"><b>${esc(e.titulo)}</b><span class="hr">${fmt(e.data)} ${e.ini}</span></div><div class="sub">${it.length?`${it.length} ${it.length>1?'músicas':'música'}: ${esc(it.map(i=>MU(i.mus).titulo).join(', '))}`:(g?'Sem repertório. Toque para montar.':'Repertório ainda não definido.')}</div></button>`}).join('')||'<div class="vazio">Nenhum compromisso marcado para o ministério.</div>');
+  const tem=x=>[x.cifra||lkOk(x.cifraLink)?'cifra':'',lkOk(x.letra)?'letra':'',lkOk(x.audio)?'áudio':'',lkOk(x.video)?'vídeo':''].filter(Boolean);
+  h+=`<h2>Músicas (${mus.length})</h2>`+(mus.length?`<input type="text" id="buscaMus" placeholder="Pesquisar música por nome ou artista" autocomplete="off" style="margin-bottom:10px">`:'')+(mus.map(x=>`<button class="card res mus" data-q="${esc((x.titulo+' '+(x.artista||'')).toLowerCase())}" data-a="abrirMus" data-id="${x.id}"><div class="row"><b>${esc(x.titulo)}</b>${x.tom?`<span class="tom">${esc(x.tom)}</span>`:''}</div><div class="sub">${esc(x.artista||'Sem artista')}${tem(x).length?' · '+tem(x).join(', '):''}</div></button>`).join('')+(mus.length?'<div class="vazio" id="semMus" style="display:none">Nenhuma música com esse nome.</div>':'')||'<div class="vazio">Nenhuma música cadastrada ainda.</div>')+(g?`<button class="btn s w" data-a="novaMus" data-m="${m.id}">+ Nova música</button>`:'');
+  return h;
+}
+function sheetMus(id){
+  const x=MU(id);if(!x)return;const g=gereSet(x.min),ls=LKS.filter(([k])=>lkOk(x[k]));
+  sheet(`<div class="row"><h2 style="margin:0">${esc(x.titulo)}</h2>${x.tom?`<span class="tom">Tom ${esc(x.tom)}</span>`:''}</div><div class="sub">${esc(x.artista||'Sem artista')}</div>
+  ${ls.length?`<div class="gap">${ls.map(([k,n])=>`<a class="btn s p" href="${esc(x[k])}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}
+  ${x.cifra?`<label class="f">Cifra</label><pre class="cifra">${esc(x.cifra)}</pre>`:(ls.length?'':'<div class="sub" style="margin-top:10px">Sem links nem cifra cadastrados.</div>')}
+  <div class="gap">${g?`<button class="btn" data-a="editarMus" data-id="${x.id}">Editar</button>`:''}<button class="btn s" data-a="fechar">Fechar</button></div>`);
+}
+function formMus(id,min){
+  const x=id?MU(id):null,m=x?x.min:min,v=k=>x?esc(x[k]||''):'';
+  sheet(`<h2>${x?'Editar música':'Nova música'}</h2><div class="sub">${esc(nomeMin(m))}</div>
+  <label class="f">Título</label><input type="text" id="uT" value="${v('titulo')}">
+  <label class="f">Artista ou ministério</label><input type="text" id="uA" value="${v('artista')}">
+  <label class="f">Tom original</label><input type="text" id="uK" value="${v('tom')}" placeholder="Ex.: G, Am, D#" maxlength="5">
+  <label class="f">Pesquisar na internet</label><div class="gap" style="margin-top:0">${Object.keys(BUSCA).map(k=>`<button class="btn s p" data-a="buscaWeb" data-s="${k}">${BUSCA[k][0]} ↗</button>`).join('')}</div>
+  <div class="sub" style="margin-top:4px">Abre a pesquisa com o título e o artista acima. Ache a música, copie o endereço e cole no campo certo aqui embaixo.</div>
+  <label class="f">Link do vídeo</label><input type="text" id="uV" value="${v('video')}" placeholder="https://">
+  <label class="f">Link do áudio</label><input type="text" id="uU" value="${v('audio')}" placeholder="https://">
+  <label class="f">Link da letra</label><input type="text" id="uE" value="${v('letra')}" placeholder="https://">
+  <label class="f">Link da cifra</label><input type="text" id="uF" value="${v('cifraLink')}" placeholder="https://">
+  <label class="f">Cifra escrita (opcional)</label><textarea id="uC" rows="9" class="cifra" placeholder="Cole ou digite a cifra aqui">${v('cifra')}</textarea>
+  <div class="gap"><button class="btn" data-a="salvarMus" data-id="${x?x.id:''}" data-m="${m}">Salvar</button><button class="btn s" data-a="fechar">Cancelar</button>${x?`<button class="btn x" data-a="pedeDelMus" data-id="${x.id}">Apagar música</button>`:''}</div>`);
+}
+function sheetRep(ev,m){
+  const e=S.eventos.find(x=>x.id===ev);if(!e)return;const g=gereSet(m),r=repDe(ev,m),it=r?r.itens.filter(i=>MU(i.mus)):[];
+  const fora=S.musicas.filter(x=>x.min===m&&!it.some(i=>i.mus===x.id)).sort((a,b)=>a.titulo.localeCompare(b.titulo));
+  sheet(`<h2>Repertório</h2><div class="sub">${esc(e.titulo)} · ${fmt(e.data)} às ${e.ini}</div>
+  <div class="card" style="margin-top:12px">${it.map((i,n)=>`<div class="linha"><div class="row"><button data-a="abrirMus" data-id="${i.mus}" style="text-align:left;flex:1"><b>${n+1}. ${esc(MU(i.mus).titulo)}</b></button>${g?`<input type="text" data-c="reptom" data-id="${ev}" data-m="${m}" data-i="${n}" value="${esc(i.tom||'')}" placeholder="Tom" maxlength="5" aria-label="Tom" style="width:64px;text-align:center;padding:7px 4px">`:(i.tom?`<span class="tom">${esc(i.tom)}</span>`:'')}</div>${g?`<div class="gap" style="margin-top:6px">${n?`<button class="btn s p" data-a="repUp" data-id="${ev}" data-m="${m}" data-i="${n}">↑ Subir</button>`:''}<button class="btn x p" data-a="repDel" data-id="${ev}" data-m="${m}" data-i="${n}">Tirar</button></div>`:''}</div>`).join('')||'<div class="sub">Nenhuma música no repertório ainda.</div>'}</div>
+  ${g?(fora.length?`<label class="f">Adicionar música</label><div class="gap" style="margin-top:0"><select id="rS" style="flex:1;width:auto">${fora.map(x=>`<option value="${x.id}">${esc(x.titulo)}${x.tom?' ('+esc(x.tom)+')':''}</option>`).join('')}</select><button class="btn s" data-a="repAdd" data-id="${ev}" data-m="${m}">Adicionar</button></div>`:`<div class="sub" style="margin-top:8px">${S.musicas.some(x=>x.min===m)?'Todas as músicas cadastradas já estão neste repertório.':'Cadastre músicas primeiro para montar o repertório.'}</div>`):'<div class="sub" style="margin-top:8px">Toque em uma música para ver a cifra.</div>'}
+  <div class="gap"><button class="btn s w" data-a="fechar">Fechar</button></div>`);
+}
+function sheetSetor(id,min){
+  const s=id?S.setores.find(x=>x.id===id):null,m=s?s.min:min,g=gereSet(m),souR=!!s&&s.resp===S.eu;
+  const time=S.vinculos.filter(v=>v.min===m&&v.status==='ativo'&&P(v.pessoa)).map(v=>v.pessoa);
+  if(!g&&!souR)return sheet(`<h2>${esc(s.nome)}</h2><div class="sub">Setor de ${esc(nomeMin(m))}</div><label class="f">Líder do setor</label><div>${s.resp&&P(s.resp)?esc(P(s.resp).nome):'Ainda não definido'}</div><label class="f">Pessoas (${s.membros.length})</label><div class="card">${s.membros.map(p=>`<div class="linha">${esc(P(p).nome)}${p===S.eu?' (você)':''}</div>`).join('')||'<div class="sub">Ninguém ainda.</div>'}</div><div class="gap"><button class="btn s w" data-a="fechar">Fechar</button></div>`);
+  sheet(`<h2>${s?esc(s.nome):'Novo setor'}</h2><div class="sub">Setor de ${esc(nomeMin(m))}</div>
+  ${g?`<label class="f">Nome do setor</label><input type="text" id="sN" value="${s?esc(s.nome):''}" placeholder="Ex.: Vocal, Banda, Som">
+  <label class="f">Líder do setor</label><select id="sR"><option value="">Definir depois</option>${time.map(p=>`<option value="${p}" ${s&&s.resp===p?'selected':''}>${esc(P(p).nome)}</option>`).join('')}</select>`:`<label class="f">Líder do setor</label><div>${esc(P(S.eu).nome)} (você)</div>`}
+  <label class="f">Pessoas do setor</label><div class="painel" style="margin-top:0">${time.map(p=>`<label class="lr"><input type="checkbox" class="sM" value="${p}" ${s&&s.membros.includes(p)?'checked':''}><b>${esc(P(p).nome)}${p===S.eu?' (você)':''}</b></label>`).join('')||'<div class="sub">Este ministério ainda não tem pessoas.</div>'}</div>
+  <div class="sub" style="margin-top:4px">A mesma pessoa pode estar em mais de um setor.${g?'':' O nome do setor e o líder são definidos pelo líder do ministério.'}</div>
+  <div class="gap"><button class="btn" data-a="salvarSetor" data-id="${s?s.id:''}" data-m="${m}">Salvar</button><button class="btn s" data-a="fechar">Cancelar</button>${s&&g?`<button class="btn x" data-a="pedeDelSetor" data-id="${s.id}">Apagar setor</button>`:''}</div>`);
+}
+function vMin(m,direto){
+  const meu=vinc(S.eu,m.id),dentro=pastor()||(meu&&meu.status==='ativo');
+  if(U.fer&&U.fer.min===m.id&&dentro&&temFerr(m.id,U.fer.k))return vMusicas(m);
+  const vs=S.vinculos.filter(v=>v.min===m.id);
+  const equipe=vs.filter(v=>v.status==='ativo').sort((a,b)=>(a.funcao==='lider'?0:1)-(b.funcao==='lider'?0:1));
+  const pend=vs.filter(v=>v.status==='pendente');
+  const prox=S.eventos.filter(e=>(e.min===m.id||e.areas.some(a=>a.min===m.id))&&e.data>=d(0)).sort((a,b)=>(a.data+a.ini).localeCompare(b.data+b.ini)).slice(0,6);
+  let h=`${direto?'':`<button class="volta" data-a="voltarMin">‹ ${pastor()?'Ministérios':'Voltar'}</button>`}<div class="card minc" style="--c:${corMin(m.id)}"><div class="row"><b style="font-size:18px">${esc(m.nome)}</b>${meu&&meu.status==='ativo'?`<span class="tag ${meu.funcao==='lider'?'l':'ok'}">${meu.funcao==='lider'?'Você lidera':'Você participa'}</span>`:''}</div><div class="sub">${esc(m.desc||'')}</div>${pode('agenda',m.id)&&!pastor()?`<div class="gap"><button class="btn p" data-a="novoEv" data-min="${m.id}">+ Marcar compromisso do ministério</button></div>`:''}</div>`;
+  if(!dentro){
+    h+=`<div class="card"><div class="sub">Líder: ${esc(equipe.filter(v=>v.funcao==='lider').map(v=>P(v.pessoa).nome).join(', ')||'sem líder')}</div><div class="gap">${meu?'<span class="tag">Pedido enviado, aguardando o líder</span>':(eu().status==='ativo'?`<button class="btn" data-a="pedir" data-id="${m.id}">Pedir para participar</button>`:'')}</div></div>`;
+  }else{
+    if(pend.length&&pode('membros',m.id))h+=`<h2>Pedidos para entrar</h2>${pend.map(v=>`<div class="card row"><b>${esc(P(v.pessoa).nome)}</b><div class="gap" style="margin:0"><button class="btn g p" data-a="aprovar" data-p="${v.pessoa}" data-m="${m.id}">Aprovar</button><button class="btn x p" data-a="recusar" data-p="${v.pessoa}" data-m="${m.id}">Recusar</button></div></div>`).join('')}`;
+    const fk=Object.keys(FERR),fa=fk.filter(k=>temFerr(m.id,k));
+    if(pastor())h+=`<h2>Ferramentas</h2><div class="card">${fk.map(k=>`<div class="linha"><label class="tg" style="padding:0"><input type="checkbox" data-c="ferr" data-m="${m.id}" data-k="${k}" ${temFerr(m.id,k)?'checked':''}><span><b>${FERR[k].nome}</b></span></label><div class="sub" style="margin:4px 0 0 30px">${FERR[k].desc}</div>${temFerr(m.id,k)?`<div class="gap" style="margin:8px 0 0 30px"><button class="btn s p" data-a="abrirFerr" data-m="${m.id}" data-k="${k}">Abrir</button></div>`:''}</div>`).join('')}<div class="sub" style="margin-top:8px">Só a liderança geral liga e desliga as ferramentas de cada ministério.</div></div>`;
+    else if(fa.length)h+=`<h2>Ferramentas</h2>${fa.map(k=>`<button class="card res" data-a="abrirFerr" data-m="${m.id}" data-k="${k}"><div class="row"><b>${FERR[k].nome}</b><span class="hr">${S.musicas.filter(x=>x.min===m.id).length} músicas</span></div><div class="sub">Toque para ver as músicas e o repertório</div></button>`).join('')}`;
+    const sets=S.setores.filter(x=>x.min===m.id),gs=gereSet(m.id);
+    if(sets.length||gs)h+=`<h2>Setores (${sets.length})</h2>${sets.map(x=>`<button class="card res" data-a="abrirSetor" data-id="${x.id}"><div class="row"><b>${esc(x.nome)}</b><span class="hr">${x.membros.length} ${x.membros.length===1?'pessoa':'pessoas'}</span></div><div class="sub">Líder do setor: ${x.resp&&P(x.resp)?esc(P(x.resp).nome)+(x.resp===S.eu?' (você)':''):'ainda não definido'}</div>${x.membros.length?`<div class="sub">${esc(x.membros.map(nome1).join(', '))}</div>`:''}</button>`).join('')||'<div class="vazio">Nenhum setor criado ainda.</div>'}${gs?`<button class="btn s w" data-a="novoSetor" data-m="${m.id}">+ Novo setor</button>`:''}`;
+    h+=`<h2>Equipe (${equipe.length})</h2><div class="card">${equipe.map(v=>`<div class="linha"><button class="row" style="width:100%;text-align:left" data-a="abrir" data-p="${v.pessoa}"><span>${esc(P(v.pessoa).nome)}${v.pessoa===S.eu?' (você)':''}${setsDe(v.pessoa,m.id).length?`<small class="sts">${esc(setsDe(v.pessoa,m.id).map(x=>x.nome).join(' · '))}</small>`:''}</span><span style="white-space:nowrap"><span class="tag ${v.funcao==='lider'?'l':''}">${tipoDe(v)}</span> ${U.aberto===v.pessoa?'▾':'▸'}</span></button>${U.aberto===v.pessoa?painelPessoa(v):''}</div>`).join('')||'<div class="sub">Ninguém ainda.</div>'}</div>`;
+  }
+  h+=`<h2>Próximos compromissos</h2>${prox.length?prox.map(e=>`<div class="sub" style="margin:8px 0 4px">${fmt(e.data)}</div>${cardEv(e)}`).join(''):'<div class="vazio">Nenhum compromisso marcado.</div>'}`;
+  if(pastor())h+=`<div class="gap" style="margin-top:20px"><button class="btn x w" data-a="pedeDelMin" data-id="${m.id}">Apagar este ministério</button></div>`;
+  return h;
+}
+function vEscalaPastor(fut){
+  const pend=fut.reduce((n,e)=>n+e.areas.filter(a=>a.status!=='ok').length,0),vazios=fut.filter(e=>!e.areas.length).length;
+  let h=`<h2>Escala dos líderes</h2><div class="sub" style="margin-bottom:10px">Você escala o líder responsável por cada área. Depois, cada líder escala a própria equipe.</div>`;
+  if(pend||vazios)h+=`<div class="aviso">${pend?`${pend} ${pend>1?'confirmações de líderes estão pendentes':'confirmação de líder está pendente'}. Veja em cada compromisso abaixo quem falta. `:''}${vazios?`${vazios} ${vazios>1?'compromissos estão':'compromisso está'} sem nenhum líder escalado.`:''}</div>`;
+  let dia='';
+  h+=fut.map(e=>{
+    const t=e.data!==dia?`<div class="diat">${e.data===d(0)?'Hoje · ':e.data===d(1)?'Amanhã · ':''}${fmt(e.data)}</div>`:'';dia=e.data;
+    const nomes=l=>{const n=l.map(a=>esc(a.resp&&P(a.resp)?nome1(a.resp):'sem líder ('+nomeMin(a.min)+')'));return n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]};
+    const pe=e.areas.filter(a=>a.status!=='ok'&&a.status!=='nao'),na=e.areas.filter(a=>a.status==='nao'),eqs=e.areas.filter(a=>a.equipe.length).length,q=e.areas.length;
+    const nota=(pe.length?`<div class="nota">${pe.length} ${pe.length>1?'não confirmaram':'não confirmou'}: <b>${nomes(pe)}</b></div>`:'')+(na.length?`<div class="nota no">${na.length} ${na.length>1?'não podem':'não pode'}: <b>${nomes(na)}</b></div>`:'');
+    return `${t}<button class="card res" data-a="ev" data-id="${e.id}"><div class="row"><b>${esc(e.titulo)}</b><span class="hr">${e.ini}–${e.fim}</span></div>
+    <div class="sub">${esc(e.espaco)} · ${q?`${q} ${q>1?'líderes':'líder'} · ${eqs===q?(q>1?'todos com equipe':'com equipe'):eqs+' de '+q+' com equipe'}`:'nenhum líder escalado, toque para escalar'}</div>
+    ${q?`<div class="lds">${e.areas.map(a=>`<span class="ld ${a.status==='ok'?'ok':a.status==='nao'?'no':'pe'}" style="--c:${corMin(a.min)}"><i></i>${esc(a.resp&&P(a.resp)?nome1(a.resp):'sem líder')}<em>${a.status==='ok'?'✓':a.status==='nao'?'✕':'…'}</em></span>`).join('')}</div>`:''}${nota}</button>`}).join('')||'<div class="vazio">Nenhum compromisso marcado.</div>';
+  return h;
+}
+function vEscala(){
+  const fut=S.eventos.filter(e=>e.data>=d(0)).sort(ordEv);
+  if(pastor())return vEscalaPastor(fut);
+  const meus=fut.flatMap(e=>papeis(e).map(x=>({e,x})));
+  const bt=(e,x,s,t,c)=>`<button class="btn ${c} p" data-a="escSt" data-id="${e.id}" data-m="${x.m}" data-r="${x.r}" data-s="${s}">${t}</button>`;
+  let h=`<h2>Onde eu sirvo</h2>${meus.length?meus.map(({e,x})=>`<div class="card res" role="button" tabindex="0" style="border-left:4px solid ${corMin(x.m)}" data-a="ev" data-id="${e.id}"><div class="row"><b>${esc(e.titulo)}</b>${stTag(x.status)}</div><div class="sub">${fmt(e.data)} · ${e.ini}–${e.fim} · ${esc(e.espaco)} · ${esc(x.funcao)}</div>${x.status==='ok'||x.status==='nao'?'':`<div class="gap" style="margin-top:8px">${bt(e,x,'ok','Confirmar','g')}${bt(e,x,'nao','Não posso','x')}</div>`}</div>`).join(''):'<div class="vazio">Você não está escalado em nada por enquanto.</div>'}`;
+  const eq=fut.flatMap(e=>e.areas.filter(a=>podeEsc(a)).map(a=>({e,a})));
+  const varios=new Set(eq.map(x=>x.a.min)).size>1;
+  if(eq.length)h+=`<h2>Minha equipe em cada compromisso</h2>`+eq.map(({e,a})=>{const f=a.equipe.filter(x=>x.status!=='ok');return `<button class="card" data-a="ev" data-id="${e.id}"><div class="row"><b>${esc(e.titulo)}</b><span class="sub">${fmt(e.data)} ${e.ini}</span></div>${varios?`<div style="margin:4px 0">${chip(a.min)}</div>`:''}<div class="sub">${a.equipe.length?`${a.equipe.length} ${a.equipe.length>1?'escalados':'escalado'}`+(f.length?` · sem confirmar: ${esc(f.map(x=>nome1(x.pessoa)+(x.status==='nao'?' (não pode)':'')).join(', '))}`:' · todos confirmaram'):'Ninguém escalado ainda. Toque para montar a equipe.'}</div></button>`}).join('');
+  if(pastor()){
+    const l=fut.flatMap(e=>e.areas.filter(a=>a.status!=='ok').map(a=>({e,a})));
+    h+=`<h2>Líderes responsáveis sem confirmar</h2>${l.length?l.map(({e,a})=>`<button class="card" data-a="ev" data-id="${e.id}"><div class="row"><b>${esc(e.titulo)}</b><span class="sub">${fmt(e.data)} ${e.ini}</span></div><div class="onde">${chip(a.min)} ${esc(a.resp&&P(a.resp)?P(a.resp).nome:'sem líder responsável')} ${a.status==='nao'?'<span class="tag no">Não pode</span>':''}</div></button>`).join(''):'<div class="vazio">Todos os líderes responsáveis confirmaram.</div>'}`;
+  }
+  return h;
+}
+const stTag=s=>s==='ok'?'<span class="tag ok">Confirmado</span>':s==='nao'?'<span class="tag no">Não pode</span>':'<span class="tag">Aguardando</span>';
+function vAvisos(){
+  const dest=(pastor()?[{id:'geral',nome:'Igreja (geral)'}]:[]).concat(minsPode('avisos'));
+  const l=S.avisos.filter(a=>a.min==='geral'||pastor()||ativo(S.eu,a.min)).slice().reverse();
+  return `${dest.length?`<div class="card"><b>Novo aviso</b><label class="f">Para quem</label><select id="avMin">${dest.map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('')}</select><label class="f">Mensagem</label><textarea id="avTxt" rows="3"></textarea><div class="gap"><button class="btn" data-a="avisar">Publicar</button></div></div>`:''}
+  <h2>Avisos</h2>${l.length?l.map(a=>`<div class="card"><div class="row">${chip(a.min)}<span class="sub">${fmt(a.data)}</span></div><p style="margin:8px 0 4px">${esc(a.texto)}</p><div class="row"><span class="sub">${esc(P(a.autor)?P(a.autor).nome:'')}</span>${(pastor()||a.autor===S.eu)?`<button class="btn x p" data-a="delAviso" data-id="${a.id}">Apagar</button>`:''}</div></div>`).join(''):'<div class="vazio">Nenhum aviso.</div>'}`;
+}
+function vPerfil(){
+  const p=eu(),meus=S.vinculos.filter(v=>v.pessoa===p.id);
+  let h=`<div class="card"><b style="font-size:18px">${esc(p.nome)}</b><div class="sub">${esc(papelDe(p))}</div></div>
+  <h2>O que você pode fazer</h2><div class="card">${pastor()?'<div class="sub">Você é da liderança geral: vê tudo, marca compromissos da igreja, cria ministérios, define líderes e libera funções.</div>':(meus.length?meus.map(v=>{const l=Object.keys(PERMS).filter(k=>v.perms[k]);return `<div class="linha"><div class="row"><b>${esc(nomeMin(v.min))}</b><span class="tag ${v.funcao==='lider'?'l':''}">${v.status==='pendente'?'Aguardando':tipoDe(v)}</span></div><div class="sub">${v.status==='pendente'?'O líder ainda não aprovou seu pedido.':(l.length?l.map(k=>PERMS[k]).join(' · '):'Ver a agenda, ver a equipe e responder à escala.')}</div></div>`}).join(''):'<div class="sub">Você ainda não participa de nenhum ministério. Abra a aba Ministérios e peça para entrar.</div>')}</div>`;
+  if(pastor()){
+    const pend=S.pessoas.filter(x=>x.status==='pendente');
+    if(pend.length)h+=`<h2>Contas aguardando aprovação</h2>${pend.map(x=>`<div class="card"><b>${esc(x.nome)}</b><div class="sub">Quer servir em: ${esc(S.vinculos.filter(v=>v.pessoa===x.id).map(v=>nomeMin(v.min)).join(', ')||'não informou')}</div><div class="gap"><button class="btn g p" data-a="aprovarConta" data-p="${x.id}">Aprovar conta</button><button class="btn x p" data-a="recusarConta" data-p="${x.id}">Recusar</button></div></div>`).join('')}`;
+    h+=`<h2>Pessoas (${S.pessoas.filter(x=>x.status==='ativo').length})</h2><div class="card">${S.pessoas.filter(x=>x.status==='ativo').map(x=>`<div class="linha"><div class="row"><span>${esc(x.nome)}</span>${x.id!==S.eu?`<button class="btn s p" data-a="trocaPapel" data-p="${x.id}">${x.papel==='pastor'?'Tirar da liderança geral':'Pôr na liderança geral'}</button>`:'<span class="tag l">Você</span>'}</div><div class="sub">${esc(papelDe(x))}${x.papel!=='pastor'?' · '+esc(S.vinculos.filter(v=>v.pessoa===x.id&&v.status==='ativo').map(v=>nomeMin(v.min)).join(', ')||'sem ministério'):''}</div></div>`).join('')}</div>
+    <h2>Espaços da igreja</h2><div class="card">${S.espacos.map((s,i)=>`<div class="linha row"><span>${esc(s)}</span><button class="btn x p" data-a="delEspaco" data-i="${i}">Remover</button></div>`).join('')}<div class="gap"><input type="text" id="novoEsp" placeholder="Nome do espaço" style="flex:1;width:auto"><button class="btn s" data-a="addEspaco">Adicionar</button></div></div>`;
+  }
+  if(!pastor()&&p.status==='ativo'){const fora=S.ministerios.filter(m=>!vinc(p.id,m.id));if(fora.length)h+=`<h2>Servir em outro ministério</h2><div class="card">${fora.map(m=>`<div class="linha row"><span>${esc(m.nome)}</span><button class="btn s p" data-a="pedir" data-id="${m.id}">Pedir para entrar</button></div>`).join('')}<div class="sub" style="margin-top:8px">O líder do ministério recebe o pedido e decide.</div></div>`}
+  h+=`<div class="gap"><button class="btn s w" data-a="sair">${REAL?'Sair da conta':'Trocar de conta'}</button></div>`;
+  if(REAL)return h;
+  h+=`<h2>Testes</h2><div class="gap"><button class="btn x w" data-a="pedeZerar">Apagar tudo e começar vazio</button><button class="btn s w" data-a="reset">Carregar dados de exemplo</button></div>`;
+  return h;
+}
+
+/* ---------- janelas ---------- */
+function sheetEv(id){
+  const e=S.eventos.find(x=>x.id===id);if(!e)return fechar();
+  const edita=pode('agenda',e.min);
+  const bt=(m,r,s,t,c)=>`<button class="btn ${c} p" data-a="escSt" data-id="${e.id}" data-m="${m}" data-r="${r}" data-s="${s}" data-v="1">${t}</button>`;
+  const blocos=e.areas.map(a=>{
+    const ve=veEquipe(a),pe=podeEsc(a),livres=pe?candidatos(a).filter(c=>!a.equipe.some(x=>x.pessoa===c)):[];
+    const f=a.equipe.filter(x=>x.status!=='ok').length;
+    let h=`<div class="area" style="--c:${corMin(a.min)}"><div class="row"><div>${chip(a.min)}<div style="margin-top:4px">Líder responsável: <b>${esc(a.resp&&P(a.resp)?P(a.resp).nome:'a definir')}</b></div></div><div>${stTag(a.status)}${edita&&pastor()?` <button class="btn x p" data-a="areaDel" data-id="${e.id}" data-m="${a.min}">Tirar</button>`:''}</div></div>`;
+    if(a.resp===S.eu)h+=`<div class="gap">${bt(a.min,'1','ok','Confirmo que assumo','g')}${bt(a.min,'1','nao','Não posso','x')}</div>`;
+    if(ve){
+      h+=`<div class="painel"><b>Escalados</b>${a.equipe.length?a.equipe.map(x=>`<div class="linha"><div class="row"><div>${esc(P(x.pessoa)?P(x.pessoa).nome:'?')}<div class="sub">${esc(x.funcao||'—')}</div></div><div>${stTag(x.status)}${pe?` <button class="btn x p" data-a="escDel" data-id="${e.id}" data-m="${a.min}" data-p="${x.pessoa}">Tirar</button>`:''}</div></div>${x.pessoa===S.eu?`<div class="gap">${bt(a.min,'','ok','Confirmar presença','g')}${bt(a.min,'','nao','Não posso','x')}</div>`:''}</div>`).join(''):'<div class="sub">Ninguém escalado ainda.</div>'}
+      ${pe?(livres.length?`<label class="f">Escalar pessoa</label><select id="escP-${a.min}">${livres.map(c=>`<option value="${c}">${esc(P(c).nome)}</option>`).join('')}</select><label class="f">Função</label><input type="text" id="escF-${a.min}" placeholder="Ex.: violão, som, porta"><div class="gap"><button class="btn p" data-a="escAdd" data-id="${e.id}" data-m="${a.min}">Adicionar à equipe</button></div>`:'<div class="sub" style="margin-top:6px">Toda a equipe já está escalada.</div>'):''}</div>`;
+    }else h+=`<div class="escal"><b>Escalados:</b> ${a.equipe.length?esc(a.equipe.map(x=>(P(x.pessoa)?P(x.pessoa).nome:'?')+(x.funcao?' ('+x.funcao+')':'')).join(', ')):'ninguém ainda'}</div>`;
+    return h+'</div>';
+  }).join('');
+  const fora=S.ministerios.filter(m=>!e.areas.some(a=>a.min===m.id));
+  const lids=S.pessoas.filter(p=>p.status==='ativo'&&ehLider(p.id));
+  sheet(`<div class="row"><h2>${esc(e.titulo)}</h2><button class="btn s p" data-a="fechar">Fechar</button></div>
+  <div style="margin:6px 0">${chip(e.min)}</div><div class="sub">${fmt(e.data)} · ${e.ini} às ${e.fim} · ${esc(e.espaco)}</div>${e.obs?`<p style="margin-top:8px">${esc(e.obs)}</p>`:''}
+  <h2 style="margin-top:16px;font-size:15px">Líderes responsáveis</h2><div class="sub">Cada área tem um líder responsável, que monta a própria equipe.</div>
+  ${blocos||'<div class="sub" style="margin-top:8px"><b>Nenhum líder responsável definido ainda.</b></div>'}
+  ${edita&&pastor()&&fora.length?`<div class="painel"><b>Adicionar líder responsável</b><label class="f">Área</label><select id="arM">${fora.map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('')}</select><label class="f">Quem responde</label><select id="arR"><option value="">O líder desse ministério</option>${lids.map(p=>`<option value="${p.id}">${esc(p.nome)} — ${esc(papelDe(p))}</option>`).join('')}</select>${e.serie?'<label class="tg"><input type="checkbox" id="arS" checked><span>Repetir nas próximas datas desta rotina</span></label>':''}<div class="gap"><button class="btn p" data-a="areaAdd" data-id="${e.id}">Adicionar</button></div></div>`:''}
+  ${edita?`<div class="gap"><button class="btn s" data-a="novoEv" data-id="${e.id}">Editar</button><button class="btn x" data-a="delEv" data-id="${e.id}">Excluir${e.serie?' só este':''}</button>${e.serie?`<button class="btn x" data-a="delEv" data-id="${e.id}" data-s="1">Excluir este e os próximos da rotina</button>`:''}</div>`:''}`);
+}
+function sheetForm(id,pre){
+  const e=id?S.eventos.find(x=>x.id===id):null;
+  const ms=(pastor()?[{id:'geral',nome:'Igreja (geral)'}]:[]).concat(minsPode('agenda'));
+  const ar=e?e.areas:[],ini=e?e.min:(pre&&pre!=='geral'?pre:(pastor()?'geral':(ms[0]&&ms[0].id)));
+  const ops=S.vinculos.filter(v=>v.funcao==='lider'&&v.status==='ativo'&&P(v.pessoa)&&M(v.min)).map(v=>({p:v.pessoa,m:v.min}));
+  ar.forEach(a=>{if(a.resp&&P(a.resp)&&!ops.some(o=>o.p===a.resp&&o.m===a.min))ops.push({p:a.resp,m:a.min})});
+  const minha=ar.find(a=>a.min===ini),time=pastor()?[]:S.vinculos.filter(v=>v.min===ini&&v.status==='ativo'&&v.pessoa!==S.eu&&P(v.pessoa));
+  const lEq=v=>{const q=minha&&minha.equipe.find(x=>x.pessoa===v.pessoa);return `<div class="lr"><label class="tg"><input type="checkbox" class="fEq" value="${v.pessoa}" ${q?'checked':''}><b>${esc(P(v.pessoa).nome)}</b></label><input type="text" data-fq="${v.pessoa}" value="${esc(q?q.funcao:'')}" placeholder="Função (ex.: violão)"></div>`};
+  const linha=o=>`<label class="lr"><input type="checkbox" class="fAr" value="${o.m}" data-p="${o.p}" ${ar.some(a=>a.min===o.m&&a.resp===o.p)||(!e&&!pastor()&&o.p===S.eu&&o.m===ini)?'checked':''}><b>${esc(P(o.p).nome)}${o.p===S.eu?' (você)':''}</b>${chip(o.m)}</label>`;
+  sheet(`<h2>${e?'Editar compromisso':'Novo compromisso'}</h2>
+  <label class="f">Título</label><input type="text" id="fT" value="${esc(e?e.titulo:'')}" placeholder="Ex.: Ensaio do louvor">
+  ${!e&&!pastor()&&ms.length>1?`<label class="f">Ministério</label><select id="fM">${ms.map(m=>`<option value="${m.id}" ${ini===m.id?'selected':''}>${esc(m.nome)}</option>`).join('')}</select>`:`<input type="hidden" id="fM" value="${ini}">`}
+  ${pastor()?`  <label class="f">Líderes responsáveis</label><div class="painel" style="margin-top:0">${ops.length?ops.map(linha).join(''):'<div class="sub">Nenhum líder cadastrado ainda. Defina os líderes na aba Ministérios.</div>'}</div>
+  <div class="sub" style="margin-top:4px">Marque quem responde por este compromisso. Cada líder recebe o aviso e monta a escala da própria equipe.${e?' Desmarcar um líder tira também a equipe que ele já escalou.':''}</div>`:`<label class="f">Escala</label><div class="painel" style="margin-top:0">${time.length?time.map(lEq).join(''):'<div class="sub">Seu ministério ainda não tem voluntários. Aprove os pedidos na aba Ministério.</div>'}</div>
+  <div class="sub" style="margin-top:4px">Marque quem da sua equipe vai servir e, se quiser, a função de cada um. Você é o líder responsável.${e?'':' Se o compromisso repetir, a mesma equipe entra em todas as datas.'}</div>`}
+  <label class="f">Dia</label><input type="date" id="fD" value="${e?e.data:(U.modo==='mes'?U.dia:d(0))}">
+  <div class="row"><div style="flex:1"><label class="f">Início</label><input type="time" id="fI" value="${e?e.ini:'19:00'}"></div><div style="flex:1"><label class="f">Fim</label><input type="time" id="fF" value="${e?e.fim:'21:00'}"></div></div>
+  <label class="f">Espaço</label><select id="fE">${S.espacos.map(s=>`<option ${e&&e.espaco===s?'selected':''}>${esc(s)}</option>`).join('')||'<option>A definir</option>'}</select>${S.espacos.length?'':'<div class="sub" style="margin-top:4px">Nenhum espaço cadastrado. A liderança geral cadastra em Perfil, em Espaços da igreja.</div>'}
+  ${e?'':'<label class="f">Repetir</label><select id="fR"><option value="">Não repete</option><option value="s">Toda semana</option><option value="q">A cada 15 dias</option><option value="m">Todo mês (ex.: todo 1º domingo)</option></select><label class="f">Repetir até</label><select id="fA"><option value="3">Daqui a 3 meses</option><option value="6" selected>Daqui a 6 meses</option><option value="12">Daqui a 1 ano</option></select><div class="sub" style="margin-top:4px">Se repetir, todas as datas entram sozinhas no calendário.</div>'}
+  <label class="f">Observação</label><textarea id="fO" rows="2">${esc(e?e.obs:'')}</textarea>${e&&e.serie?'<label class="tg"><input type="checkbox" id="fS"><span>Aplicar também às próximas datas desta rotina</span></label>':''}
+  <div id="erro"></div>
+  <div class="gap"><button class="btn" data-a="salvarEv" data-id="${e?e.id:''}">Salvar</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);
+}
+
+/* ---------- ações ---------- */
+const A={
+  fechar,
+  entrar:({id})=>{S.eu=id;U={tab:'inicio',dia:d(0),min:null,aberto:null};window.scrollTo(0,0)},
+  sair:()=>{if(REAL)return sairReal();S.eu=null},
+  logar:()=>logar(),
+  esqueci:()=>esqueci(),
+  novaSenha:()=>novaSenha(),
+  reset:()=>{S=seed();S.reps=[];toast('Dados de exemplo carregados.')},
+  pedeZerar:()=>{sheet(`<h2>Apagar tudo?</h2><p style="margin:10px 0">Pessoas, ministérios, compromissos, avisos e músicas somem deste aparelho. O app volta ao início, pedindo a primeira conta.</p><div class="gap"><button class="btn x" data-a="zerar">Apagar tudo</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  zerar:()=>{S=vazio();fechar();toast('App vazio.')},
+  tab:({t})=>{U.tab=t;U.min=null;U.lista=false;U.aberto=null;window.scrollTo(0,0)},
+  dia:x=>{U.dia=x.d},
+  modo:({m})=>{U.modo=m;U.mes=0;U.dia=d(0)},
+  mes:({n})=>{U.mes=(U.mes||0)+ +n},
+  ev:({id})=>{sheetEv(id);return 1},
+  novoEv:({id,min})=>{sheetForm(id,min);return 1},
+  salvarEv:({id})=>{
+    const v=i=>$(i).value.trim(),err=t=>{$('#erro').innerHTML=`<div class="erro">${t}</div>`;return 1};
+    const base={titulo:v('#fT'),min:$('#fM').value,data:$('#fD').value,ini:$('#fI').value,fim:$('#fF').value,espaco:$('#fE').value,obs:v('#fO')};
+    if(!base.titulo)return err('Dê um título ao compromisso.');
+    if(!base.data||!base.ini||!base.fim)return err('Preencha dia, início e fim.');
+    if(base.ini>=base.fim)return err('O horário de fim precisa ser depois do início.');
+    if(!pode('agenda',base.min))return err('Você não tem liberação para marcar neste ministério.');
+    const o0=id?S.eventos.find(x=>x.id===id):null;
+    const sel=pastor()?[...document.querySelectorAll('.fAr:checked')].map(c=>({min:c.value,resp:c.dataset.p})).filter((x,i,l)=>l.findIndex(y=>y.min===x.min)===i):(o0?o0.areas.map(a=>({min:a.min,resp:a.resp})):[]);
+    const eqS=pastor()?null:[...document.querySelectorAll('.fEq:checked')].map(c=>({pessoa:c.value,funcao:document.querySelector(`[data-fq="${c.value}"]`).value.trim()}));
+    if(base.min!=='geral'&&!sel.some(x=>x.min===base.min))sel.unshift({min:base.min,resp:liderDe(base.min)||S.eu});
+    if(!sel.length)return err('Marque pelo menos um líder responsável.');
+    const st=r=>r===S.eu?'ok':'pendente',sync=x=>{x.areas=sel.map(n=>{const a=(x.areas||[]).find(k=>k.min===n.min);if(!a)return {min:n.min,resp:n.resp,status:st(n.resp),equipe:[]};if(a.resp!==n.resp){a.resp=n.resp;a.status=st(n.resp)}return a});if(eqS){const a=x.areas.find(k=>k.min===base.min);if(a)a.equipe=eqS.map(n=>{const o=a.equipe.find(k=>k.pessoa===n.pessoa);return o?{...o,funcao:n.funcao||o.funcao}:{pessoa:n.pessoa,funcao:n.funcao,status:'pendente'}})}};
+    const rep=id?'':$('#fR').value,datas=[base.data];
+    if(rep){const ini=new Date(base.data+'T12:00'),lim=new Date(ini);lim.setMonth(lim.getMonth()+ +$('#fA').value);
+      if(rep==='m'){const dow=ini.getDay(),ord=Math.ceil(ini.getDate()/7);for(let k=1;;k++){const x=new Date(ini.getFullYear(),ini.getMonth()+k,1,12);x.setDate(1+((dow-x.getDay()+7)%7)+7*(ord-1));if(x>lim)break;if(x.getMonth()===(ini.getMonth()+k)%12)datas.push(iso(x))}}
+      else for(const x=new Date(ini);;){x.setDate(x.getDate()+(rep==='q'?14:7));if(x>lim)break;datas.push(iso(x))}}
+    if(id&&$('#fS')&&$('#fS').checked){
+      const o=S.eventos.find(x=>x.id===id),grupo=S.eventos.filter(x=>x.serie===o.serie&&x.data>=o.data),ids=grupo.map(x=>x.id),delta=Math.round((new Date(base.data+'T12:00')-new Date(o.data+'T12:00'))/864e5);
+      const plano=grupo.map(x=>{const dt=new Date(x.data+'T12:00');dt.setDate(dt.getDate()+delta);return {x,ev:{...base,data:iso(dt)}}});
+      for(const {ev} of plano){const c=S.eventos.find(e=>!ids.includes(e.id)&&e.data===ev.data&&e.espaco===ev.espaco&&e.ini<ev.fim&&ev.ini<e.fim);
+        if(c)return err(`${esc(ev.espaco)} já está ocupado em ${fmt(ev.data)}, das ${c.ini} às ${c.fim}: ${esc(c.titulo)} (${esc(nomeMin(c.min))}). Nada foi alterado.`)}
+      plano.forEach(({x,ev})=>{Object.assign(x,ev);sync(x)});U.dia=base.data;fechar();toast(plano.length+' datas da rotina atualizadas.');return;
+    }
+    const novos=[];
+    for(const dt of datas){const ev={...base,data:dt};const c=conflito(ev,id);
+      if(c)return err(`${esc(ev.espaco)} já está ocupado em ${fmt(ev.data)}, das ${c.ini} às ${c.fim}: ${esc(c.titulo)} (${esc(nomeMin(c.min))}). Escolha outro horário ou outro espaço.`);
+      novos.push(ev)}
+    if(id){const x=S.eventos.find(x=>x.id===id);Object.assign(x,base);sync(x)}
+    else{const serie=novos.length>1?uid():'';novos.forEach(ev=>{const x={...ev,id:uid(),serie,areas:[]};sync(x);S.eventos.push(x)})}
+    U.dia=base.data;fechar();toast(novos.length>1?novos.length+' datas marcadas no calendário.':'Compromisso salvo.');
+  },
+  delEv:({id,s})=>{const e=S.eventos.find(x=>x.id===id);if(!e||!pode('agenda',e.min))return 1;const n=S.eventos.length;S.eventos=S.eventos.filter(x=>!(x.id===id||(s&&e.serie&&x.serie===e.serie&&x.data>=e.data)));fechar();toast(n-S.eventos.length>1?(n-S.eventos.length)+' datas da rotina excluídas.':'Compromisso excluído.')},
+  escAdd:({id,m})=>{const a=S.eventos.find(x=>x.id===id).areas.find(a=>a.min===m),p=$('#escP-'+m).value;if(!podeEsc(a)||!candidatos(a).includes(p))return 1;a.equipe.push({pessoa:p,funcao:$('#escF-'+m).value.trim(),status:'pendente'});save();render();sheetEv(id);return 1},
+  escDel:({id,m,p})=>{const a=S.eventos.find(x=>x.id===id).areas.find(a=>a.min===m);if(!podeEsc(a))return 1;a.equipe=a.equipe.filter(x=>x.pessoa!==p);save();render();sheetEv(id);return 1},
+  escSt:({id,m,r,s,v})=>{const a=S.eventos.find(e=>e.id===id).areas.find(a=>a.min===m);if(r){if(a.resp!==S.eu)return 1;a.status=s}else{const x=a.equipe.find(x=>x.pessoa===S.eu);if(!x)return 1;x.status=s}toast(s==='ok'?'Presença confirmada.':'Registrado: você não pode.');if(v){save();render();sheetEv(id);return 1}},
+  tema:()=>{const t=temaDe()==='claro'?'escuro':'claro',p=S.eu&&S.pessoas.find(x=>x.id===S.eu);if(p)p.tema=t;try{localStorage.setItem('igreja-tema',t)}catch(e){}},
+  areaAdd:({id})=>{const e=S.eventos.find(x=>x.id===id);if(!pastor())return 1;const m=$('#arM').value,r=$('#arR').value||liderDe(m),todos=$('#arS')&&$('#arS').checked;S.eventos.filter(x=>x.id===id||(todos&&e.serie&&x.serie===e.serie&&x.data>e.data)).forEach(x=>{if(!x.areas.some(a=>a.min===m))x.areas.push({min:m,resp:r,status:r===S.eu?'ok':'pendente',equipe:[]})});save();render();sheetEv(id);return 1},
+  areaDel:({id,m})=>{const e=S.eventos.find(x=>x.id===id);if(!pastor())return 1;e.areas=e.areas.filter(a=>a.min!==m);save();render();sheetEv(id);return 1},
+  abrirMin:({id})=>{U.fer=null;U.min=id;U.aberto=null;window.scrollTo(0,0)},
+  voltarMin:()=>{U.fer=null;U.min=null;U.lista=true;window.scrollTo(0,0)},
+  abrir:({p})=>{U.aberto=U.aberto===p?null:p},
+  pedir:({id})=>{if(!vinc(S.eu,id))S.vinculos.push({pessoa:S.eu,min:id,funcao:'membro',status:'pendente',perms:{agenda:false,escala:false,membros:false,avisos:false,delegar:false}});toast('Pedido enviado ao líder.')},
+  aprovar:({p,m})=>{if(!pode('membros',m))return;vinc(p,m).status='ativo';P(p).status='ativo';toast('Pessoa aprovada.')},
+  recusar:({p,m})=>{if(!pode('membros',m))return;S.vinculos=S.vinculos.filter(v=>!(v.pessoa===p&&v.min===m))},
+  abrirFerr:({m,k})=>{if(temFerr(m,k)){U.min=m;U.fer={min:m,k};window.scrollTo(0,0)}},
+  fecharFerr:()=>{U.fer=null;window.scrollTo(0,0)},
+  abrirMus:({id})=>{const x=MU(id);if(x&&(pastor()||ativo(S.eu,x.min)))sheetMus(id);return 1},
+  novaMus:({m})=>{if(gereSet(m)&&temFerr(m,'musicas'))formMus('',m);return 1},
+  editarMus:({id})=>{const x=MU(id);if(x&&gereSet(x.min))formMus(id);return 1},
+  salvarMus:({id,m})=>{
+    const x=id?MU(id):null;if(!gereSet(x?x.min:m))return 1;
+    const t=$('#uT').value.trim();if(!t){toast('Coloque o título da música.');return 1}
+    const o={titulo:t,artista:$('#uA').value.trim(),tom:$('#uK').value.trim(),video:lkArruma($('#uV').value),audio:lkArruma($('#uU').value),letra:lkArruma($('#uE').value),cifraLink:lkArruma($('#uF').value),cifra:$('#uC').value.replace(/\s+$/,'')};
+    if(x)Object.assign(x,o);else S.musicas.push(Object.assign({id:uid(),min:m},o));
+    fechar();toast('Música salva.')},
+  buscaWeb:({s})=>{const b=BUSCA[s],t=($('#uT').value+' '+$('#uA').value).trim();if(!b)return 1;if(!$('#uT').value.trim()){toast('Escreva o título da música primeiro.');return 1}window.open(b[1]+encodeURIComponent(t+(s==='cifra'?' cifra':'')),'_blank','noopener');return 1},
+  pedeDelMus:({id})=>{const x=MU(id);if(!x||!gereSet(x.min))return 1;sheet(`<h2>Apagar ${esc(x.titulo)}?</h2><p style="margin:10px 0">A música sai do banco e de todos os repertórios em que estiver.</p><div class="gap"><button class="btn x" data-a="delMus" data-id="${id}">Apagar música</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  delMus:({id})=>{const x=MU(id);if(!x||!gereSet(x.min))return 1;S.musicas=S.musicas.filter(y=>y.id!==id);fechar();toast('Música apagada.')},
+  abrirRep:({id,m})=>{if(temFerr(m,'musicas')&&(pastor()||ativo(S.eu,m)))sheetRep(id,m);return 1},
+  repAdd:({id,m})=>{if(!gereSet(m))return 1;const x=MU($('#rS').value);if(!x||x.min!==m)return 1;let r=repDe(id,m);if(!r){r={ev:id,min:m,itens:[]};S.reps.push(r)}r.itens.push({mus:x.id,tom:x.tom||''});save();render();sheetRep(id,m);return 1},
+  repDel:({id,m,i})=>{const r=repDe(id,m);if(!r||!gereSet(m))return 1;r.itens.splice(+i,1);save();render();sheetRep(id,m);return 1},
+  repUp:({id,m,i})=>{const r=repDe(id,m);if(!r||!gereSet(m)||+i<1)return 1;const a=r.itens;[a[i-1],a[i]]=[a[i],a[i-1]];save();render();sheetRep(id,m);return 1},
+  abrirSetor:({id})=>{if(S.setores.some(x=>x.id===id))sheetSetor(id);return 1},
+  novoSetor:({m})=>{if(gereSet(m))sheetSetor('',m);return 1},
+  salvarSetor:({id,m})=>{
+    const s=id?S.setores.find(x=>x.id===id):null,g=gereSet(m);if(!g&&!(s&&s.resp===S.eu))return 1;
+    const mem=[...document.querySelectorAll('.sM:checked')].map(c=>c.value);
+    if(g){
+      const n=$('#sN').value.trim(),r=$('#sR').value||null;
+      if(!n){toast('Dê um nome ao setor.');return 1}
+      if(S.setores.some(x=>x.min===m&&x.id!==id&&x.nome.toLowerCase()===n.toLowerCase())){toast('Já existe um setor com esse nome.');return 1}
+      if(r&&!mem.includes(r))mem.push(r);
+      if(s){s.nome=n;s.resp=r;s.membros=mem}else S.setores.push({id:uid(),min:m,nome:n,resp:r,membros:mem});
+    }else{if(!mem.includes(S.eu))mem.push(S.eu);s.membros=mem}
+    fechar();toast('Setor salvo.')},
+  pedeDelSetor:({id})=>{const s=S.setores.find(x=>x.id===id);if(!s||!gereSet(s.min))return 1;sheet(`<h2>Apagar o setor ${esc(s.nome)}?</h2><p style="margin:10px 0">As pessoas continuam no ministério, só deixam de estar agrupadas neste setor.</p><div class="gap"><button class="btn x" data-a="delSetor" data-id="${id}">Apagar setor</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  delSetor:({id})=>{const s=S.setores.find(x=>x.id===id);if(!s||!gereSet(s.min))return 1;S.setores=S.setores.filter(x=>x.id!==id);fechar();toast('Setor apagado.')},
+  remover:({p,m})=>{if(!pode('membros',m))return;S.vinculos=S.vinculos.filter(v=>!(v.pessoa===p&&v.min===m));S.eventos.forEach(e=>e.areas.forEach(a=>{if(a.min===m)a.equipe=a.equipe.filter(x=>x.pessoa!==p)}));U.aberto=null},
+  lider:({p,m})=>{if(!pastor())return;const v=vinc(p,m);v.funcao='lider';Object.keys(PERMS).forEach(k=>v.perms[k]=true);toast('Agora é líder, com todas as funções liberadas.')},
+  tirarLider:({p,m})=>{if(!pastor())return;const v=vinc(p,m);v.funcao='membro';Object.keys(PERMS).forEach(k=>v.perms[k]=false)},
+  pedeDelMin:({id})=>{if(!pastor())return 1;const m=M(id),n=S.eventos.filter(e=>e.min===id).length;sheet(`<h2>Apagar o ministério ${esc(m.nome)}?</h2><p style="margin:10px 0">A equipe é desfeita${n?`, ${n} ${n>1?'compromissos próprios do ministério são apagados':'compromisso próprio do ministério é apagado'}`:''} e ele sai dos compromissos da igreja. As contas das pessoas continuam existindo. Isso não tem volta.</p><div class="gap"><button class="btn x" data-a="delMin" data-id="${id}">Apagar ministério</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  delMin:({id})=>{if(!pastor())return 1;S.ministerios=S.ministerios.filter(m=>m.id!==id);S.vinculos=S.vinculos.filter(v=>v.min!==id);S.eventos=S.eventos.filter(e=>e.min!==id);S.eventos.forEach(e=>e.areas=e.areas.filter(a=>a.min!==id));S.avisos=S.avisos.filter(a=>a.min!==id);U.min=null;fechar();toast('Ministério apagado.')},
+  novoMin:()=>{sheet(`<h2>Novo ministério</h2><label class="f">Nome</label><input type="text" id="mN"><label class="f">Descrição</label><input type="text" id="mD"><label class="f">Líder</label><select id="mL"><option value="">Definir depois</option>${S.pessoas.filter(p=>p.status==='ativo'&&p.papel!=='pastor').map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select><div class="gap"><button class="btn" data-a="salvarMin">Criar</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  salvarMin:()=>{const n=$('#mN').value.trim();if(!n||!pastor())return 1;const cores=['#15803d','#b45309','#4338ca','#0f766e','#9d174d','#475569'],id=uid();S.ministerios.push({id,nome:n,desc:$('#mD').value.trim(),cor:cores[S.ministerios.length%cores.length]});const l=$('#mL').value;if(l)S.vinculos.push({pessoa:l,min:id,funcao:'lider',status:'ativo',perms:{agenda:true,escala:true,membros:true,avisos:true,delegar:true}});fechar();toast('Ministério criado.')},
+  avisar:()=>{const t=$('#avTxt').value.trim(),m=$('#avMin').value;if(!t)return 1;if(!(m==='geral'?pastor():pode('avisos',m)))return 1;S.avisos.push({id:uid(),min:m,texto:t,autor:S.eu,data:d(0)});toast('Aviso publicado.')},
+  delAviso:({id})=>{S.avisos=S.avisos.filter(a=>a.id!==id)},
+  criarConta:()=>{sheet(`<h2>Criar conta</h2><p class="sub">${REAL||S.pessoas.length?'Sua conta fica aguardando a aprovação de um líder ou da liderança geral.':'Esta é a primeira conta do app: ela será a liderança geral.'}</p>${REAL?'<label class="f">E-mail</label><input type="email" id="cE" autocomplete="username" inputmode="email"><label class="f">Crie uma senha (6 ou mais caracteres)</label><input type="password" id="cS" autocomplete="new-password">':''}<label class="f">Nome completo</label><input type="text" id="cN"><label class="f">WhatsApp</label><input type="tel" id="cT" placeholder="(31) 9 0000-0000">${S.ministerios.length?'<label class="f">Onde você quer servir</label>':''}${S.ministerios.map(m=>`<label class="tg"><input type="checkbox" class="cM" value="${m.id}"><span>${esc(m.nome)}</span></label>`).join('')}<div id="erro"></div><div class="gap"><button class="btn" data-a="salvarConta">Criar conta</button><button class="btn s" data-a="fechar">Cancelar</button></div>`);return 1},
+  salvarConta:()=>{const n=$('#cN').value.trim();if(!n){$('#erro').innerHTML='<div class="erro">Digite seu nome.</div>';return 1}if(REAL)return contaReal(n);const id=uid(),um=!S.pessoas.length;S.pessoas.push({id,nome:n,tel:$('#cT').value.trim(),papel:um?'pastor':'membro',status:um?'ativo':'pendente'});document.querySelectorAll('.cM:checked').forEach(c=>S.vinculos.push({pessoa:id,min:c.value,funcao:'membro',status:'pendente',perms:{agenda:false,escala:false,membros:false,avisos:false,delegar:false}}));S.eu=id;U={tab:'inicio',dia:d(0),min:null,aberto:null};fechar();toast(um?'Conta criada. Você é a liderança geral.':'Conta criada. Aguarde a aprovação.')},
+  aprovarConta:({p})=>{if(!pastor())return;P(p).status='ativo';S.vinculos.forEach(v=>{if(v.pessoa===p)v.status='ativo'});toast('Conta aprovada.')},
+  recusarConta:({p})=>{if(!pastor())return;S.pessoas=S.pessoas.filter(x=>x.id!==p);S.vinculos=S.vinculos.filter(v=>v.pessoa!==p)},
+  trocaPapel:({p})=>{if(!pastor())return;const x=P(p);x.papel=x.papel==='pastor'?'membro':'pastor'},
+  addEspaco:()=>{const n=$('#novoEsp').value.trim();if(n&&pastor()&&!S.espacos.includes(n))S.espacos.push(n)},
+  delEspaco:({i})=>{if(pastor())S.espacos.splice(+i,1)}
+};
+/* ---------- banco de verdade (Supabase) ---------- */
+let sb=null,BASE=null,fila=Promise.resolve(),pend=0,ver=0;
+const TB=['pessoa','ministerio','espaco','vinculo','setor','ferramenta','musica','evento','area','escalado','repertorio','aviso'];
+const CH={pessoa:['id'],ministerio:['id'],espaco:['nome'],vinculo:['pessoa','min'],setor:['id'],ferramenta:['min','tipo'],musica:['id'],evento:['id'],area:['ev','min'],escalado:['ev','min','pessoa'],repertorio:['ev','min'],aviso:['id']};
+const SEMP={agenda:false,escala:false,membros:false,avisos:false,delegar:false};
+/* o app trabalha com S; achata() transforma S nas linhas de cada tabela e monta() faz o caminho de volta */
+function achata(){
+  const o={};
+  o.pessoa=S.pessoas.map(p=>({id:p.id,nome:p.nome,tel:p.tel||'',papel:p.papel,status:p.status,tema:p.tema||null}));
+  o.ministerio=S.ministerios.map(m=>({id:m.id,nome:m.nome,descricao:m.desc||'',cor:m.cor||null}));
+  o.espaco=S.espacos.map((n,i)=>({nome:n,ordem:i}));
+  o.vinculo=S.vinculos.map(v=>({pessoa:v.pessoa,min:v.min,funcao:v.funcao,tipo:v.tipo||null,status:v.status,perms:Object.assign({},SEMP,v.perms)}));
+  o.setor=S.setores.map(x=>({id:x.id,min:x.min,nome:x.nome,resp:x.resp||null,membros:x.membros}));
+  o.ferramenta=S.ferr.map(x=>({min:x.min,tipo:x.tipo}));
+  o.musica=S.musicas.map(x=>({id:x.id,min:x.min,titulo:x.titulo,artista:x.artista||'',tom:x.tom||'',video:x.video||'',audio:x.audio||'',letra:x.letra||'',cifra_link:x.cifraLink||'',cifra:x.cifra||''}));
+  o.evento=S.eventos.map(e=>({id:e.id,titulo:e.titulo,min:e.min,data:e.data,ini:e.ini,fim:e.fim,espaco:e.espaco||'',obs:e.obs||'',serie:e.serie||''}));
+  o.area=[];o.escalado=[];
+  S.eventos.forEach(e=>e.areas.forEach((a,i)=>{o.area.push({ev:e.id,min:a.min,resp:a.resp||null,status:a.status,ordem:i});a.equipe.forEach((x,j)=>o.escalado.push({ev:e.id,min:a.min,pessoa:x.pessoa,funcao:x.funcao||'',status:x.status,ordem:j}))}));
+  o.repertorio=S.reps.map(r=>({ev:r.ev,min:r.min,itens:r.itens}));
+  o.aviso=S.avisos.map(a=>({id:a.id,min:a.min,texto:a.texto,autor:a.autor||null,data:a.data}));
+  return o;
+}
+function monta(r){
+  const ord=(a,b)=>a.ordem-b.ordem,cri=(a,b)=>String(a.criado).localeCompare(String(b.criado));
+  const ev=r.evento.map(e=>({id:e.id,titulo:e.titulo,min:e.min,data:e.data,ini:e.ini,fim:e.fim,espaco:e.espaco,obs:e.obs,serie:e.serie,areas:[]})),ix={},ar={};
+  ev.forEach(e=>ix[e.id]=e);
+  r.area.sort(ord).forEach(a=>{const o={min:a.min,resp:a.resp,status:a.status,equipe:[]};ar[a.ev+'|'+a.min]=o;if(ix[a.ev])ix[a.ev].areas.push(o)});
+  r.escalado.sort(ord).forEach(x=>{const a=ar[x.ev+'|'+x.min];if(a)a.equipe.push({pessoa:x.pessoa,funcao:x.funcao,status:x.status})});
+  return {eu:S.eu,
+    pessoas:r.pessoa.sort(cri).map(p=>({id:p.id,nome:p.nome,tel:p.tel,papel:p.papel,status:p.status,tema:p.tema||undefined})),
+    ministerios:r.ministerio.sort(cri).map(m=>({id:m.id,nome:m.nome,desc:m.descricao,cor:m.cor})),
+    vinculos:r.vinculo.map(v=>Object.assign({pessoa:v.pessoa,min:v.min,funcao:v.funcao,status:v.status,perms:Object.assign({},SEMP,v.perms)},v.tipo?{tipo:v.tipo}:{})),
+    setores:r.setor.map(x=>({id:x.id,min:x.min,nome:x.nome,resp:x.resp,membros:x.membros||[]})),
+    ferr:r.ferramenta.map(x=>({min:x.min,tipo:x.tipo})),
+    musicas:r.musica.map(x=>({id:x.id,min:x.min,titulo:x.titulo,artista:x.artista,tom:x.tom,video:x.video,audio:x.audio,letra:x.letra,cifraLink:x.cifra_link,cifra:x.cifra})),
+    reps:r.repertorio.map(x=>({ev:x.ev,min:x.min,itens:x.itens||[]})),
+    espacos:r.espaco.sort(ord).map(x=>x.nome),
+    eventos:ev,
+    avisos:r.aviso.sort(cri).map(a=>({id:a.id,min:a.min,texto:a.texto,autor:a.autor,data:a.data}))};
+}
+const indice=o=>{const r={};TB.forEach(t=>{r[t]={};o[t].forEach(x=>r[t][CH[t].map(k=>x[k]).join('|')]=JSON.stringify(x))});return r};
+const chave=(t,x)=>{const k={};CH[t].forEach(c=>k[c]=x[c]);return k};
+async function tudo(t){let r=[];for(let i=0;;i+=1000){const {data,error}=await sb.from(t).select('*').range(i,i+999);if(error)throw error;r=r.concat(data);if(data.length<1000)return r}}
+async function puxa(){
+  const v=ver,l=await Promise.all(TB.map(tudo));if(v!==ver)return false;
+  const r={};TB.forEach((t,i)=>r[t]=l[i]);S=monta(r);BASE=indice(achata());return true;
+}
+/* compara S com o que o banco tinha e manda só o que mudou; o banco confere a permissão de cada linha */
+function empurra(){
+  if(!S.eu||!BASE)return;
+  const novo=indice(achata()),ops=[];
+  for(const t of TB){const ins=[];for(const k in novo[t]){if(!(k in BASE[t]))ins.push(JSON.parse(novo[t][k]));else if(BASE[t][k]!==novo[t][k])ops.push(['u',t,JSON.parse(novo[t][k])])}if(ins.length)ops.unshift(['i',t,ins])}
+  const ins=ops.filter(o=>o[0]==='i').reverse(),upd=ops.filter(o=>o[0]==='u'),del=[];
+  for(const t of [...TB].reverse())for(const k in BASE[t])if(!(k in novo[t]))del.push(['d',t,JSON.parse(BASE[t][k])]);
+  BASE=novo;const lista=ins.concat(upd,del);if(!lista.length)return;
+  ver++;pend++;
+  fila=fila.then(async()=>{
+    let ok=true;
+    try{for(const [o,t,x] of lista){
+      const q=sb.from(t),r=o==='i'?await q.insert(x):o==='u'?await q.update(x).match(chave(t,x)).select():await q.delete().match(chave(t,x));
+      if(r.error||(o==='u'&&!r.data.length)){console.warn('banco recusou',o,t,x,r.error);ok=false;break}
+    }}catch(e){console.warn(e);ok=false}
+    pend--;
+    if(!ok){ver++;try{await puxa()}catch(e){}fechar();render();toast('Não deu para salvar. Confira a internet e tente de novo.')}
+  });
+}
+async function atualiza(){
+  if(!sb||!S.eu||pend||document.hidden)return;
+  const antes=JSON.stringify(BASE);
+  try{if(!await puxa())return}catch(e){return}
+  if(!P(S.eu))return sairReal('Esta conta não existe mais. Fale com a liderança.');
+  if(JSON.stringify(BASE)!==antes&&!$('#sheet').classList.contains('on')&&!['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName))render();
+}
+async function pubMins(){S=vazio();BASE=null;try{const {data}=await sb.from('ministerio').select('id,nome,descricao,cor,criado').order('criado');S.ministerios=(data||[]).map(m=>({id:m.id,nome:m.nome,desc:m.descricao,cor:m.cor}))}catch(e){}}
+async function entra(id){
+  S.eu=id;ver++;await puxa();
+  if(!P(id))return sairReal('Esta conta não existe mais. Fale com a liderança.');
+  U={tab:'inicio',dia:d(0),min:null,aberto:null};window.scrollTo(0,0);render();
+}
+async function sairReal(msg){try{await sb.auth.signOut()}catch(e){}await pubMins();fechar();render();if(msg)toast(msg)}
+const erroAuth=e=>{const m=(e&&e.message||'').toLowerCase();return m.includes('invalid login')?'E-mail ou senha incorretos.':m.includes('not confirmed')?'Confirme seu e-mail pelo link que enviamos e tente de novo.':m.includes('already registered')?'Este e-mail já tem conta. Use Entrar.':m.includes('password')?'A senha precisa ter 6 ou mais caracteres.':m.includes('rate')||m.includes('security purposes')?'Muitas tentativas. Espere um minuto e tente de novo.':m.includes('valid')&&m.includes('email')?'Confira o e-mail digitado.':'Não foi possível concluir. Confira a internet e tente de novo.'};
+const erroEm=(s,t)=>{const e=$(s);if(e)e.innerHTML=t?`<div class="erro">${t}</div>`:''};
+async function logar(){
+  const e=$('#lE').value.trim(),s=$('#lS').value;if(!e||!s)return erroEm('#erroL','Preencha e-mail e senha.');
+  erroEm('#erroL','');toast('Entrando…');
+  const {data,error}=await sb.auth.signInWithPassword({email:e,password:s});
+  if(error)return erroEm('#erroL',erroAuth(error));
+  try{await entra(data.user.id)}catch(x){erroEm('#erroL','Não foi possível carregar os dados. Tente de novo.')}
+}
+async function contaReal(n){
+  const e=$('#cE').value.trim(),s=$('#cS').value;
+  if(!e)return erroEm('#erro','Digite seu e-mail.');if(s.length<6)return erroEm('#erro','A senha precisa ter 6 ou mais caracteres.');
+  erroEm('#erro','');toast('Criando a conta…');
+  const {data,error}=await sb.auth.signUp({email:e,password:s,options:{data:{nome:n,tel:$('#cT').value.trim(),mins:[...document.querySelectorAll('.cM:checked')].map(c=>c.value)}}});
+  if(error)return erroEm('#erro',erroAuth(error));
+  if(!data.session){fechar();toast('Conta criada. Abra o link que enviamos ao seu e-mail e depois entre.');return}
+  fechar();await entra(data.user.id);toast(pastor()?'Conta criada. Você é a liderança geral.':'Conta criada. Aguarde a aprovação.');
+}
+async function esqueci(){
+  const e=$('#lE').value.trim();if(!e)return erroEm('#erroL','Digite seu e-mail acima e toque de novo em Esqueci a senha.');
+  const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+  if(error)return erroEm('#erroL',erroAuth(error));erroEm('#erroL','');toast('Enviamos um link para trocar a senha.');
+}
+async function novaSenha(){
+  const s=$('#nS').value;if(s.length<6)return erroEm('#erro','A senha precisa ter 6 ou mais caracteres.');
+  const {error}=await sb.auth.updateUser({password:s});if(error)return erroEm('#erro',erroAuth(error));
+  fechar();toast('Senha trocada.');
+}
+async function liga(){
+  const a=$('#app');aplicaTema();a.innerHTML='<div class="login"><p class="sub">Carregando…</p></div>';
+  try{
+    await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    sb=supabase.createClient(SUPA.url,SUPA.key);
+    sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>sheet('<h2>Nova senha</h2><label class="f">Crie uma senha (6 ou mais caracteres)</label><input type="password" id="nS" autocomplete="new-password"><div id="erro"></div><div class="gap"><button class="btn" data-a="novaSenha">Salvar senha</button></div>'),600)});
+    const {data:{session}}=await sb.auth.getSession();
+    if(session)await entra(session.user.id);else{await pubMins();render()}
+  }catch(e){console.warn(e);a.innerHTML='<div class="login"><h1>Sem <i>conexão.</i></h1><p class="sub">Não foi possível falar com o servidor. Confira a internet.</p><button class="btn w" onclick="location.reload()">Tentar de novo</button></div>';return}
+  setInterval(atualiza,20000);
+  document.addEventListener('visibilitychange',atualiza);
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-a]');if(!t||!A[t.dataset.a])return;
+  const mantem=A[t.dataset.a](t.dataset);
+  if(!mantem){save();render()}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='fM'&&!pastor()){sheetForm('',t.value);return}
+  if(t.id==='fM'){const c=document.querySelector(`.fAr[value="${t.value}"]`);if(c)c.checked=true;return}
+  if(t.id==='outro'&&t.value){A.entrar({id:t.value});save();render();return}
+  if(t.dataset.c==='ferr'){const {m,k}=t.dataset;if(pastor()&&FERR[k]&&M(m)){S.ferr=S.ferr.filter(x=>!(x.min===m&&x.tipo===k));if(t.checked)S.ferr.push({min:m,tipo:k});save();render();toast(t.checked?'Ferramenta ligada para '+M(m).nome+'.':'Ferramenta desligada. As músicas ficam guardadas.')}else render();return}
+  if(t.dataset.c==='reptom'){const {id,m,i}=t.dataset,r=repDe(id,m);if(r&&gereSet(m)&&r.itens[+i]){r.itens[+i].tom=t.value.trim();save()}return}
+  if(t.dataset.c==='tipo'){const {p,m}=t.dataset,v=vinc(p,m);if(v&&v.funcao!=='lider'&&p!==S.eu&&TIPOS[t.value]&&(pastor()||pode('membros',m))){v.tipo=t.value;save();render();toast('Agora é '+TIPOS[t.value].toLowerCase()+'.')}return}
+  if(t.dataset.c==='perm'){
+    const {p,m,k}=t.dataset,v=vinc(p,m),meuV=ativo(S.eu,m);
+    const okp=pastor()||(meuV&&meuV.perms.delegar&&meuV.perms[k]&&k!=='delegar'&&v.funcao!=='lider'&&p!==S.eu);
+    if(v&&okp){v.perms[k]=t.checked;save();toast(t.checked?'Função liberada.':'Função retirada.')}
+    render();
+  }
+});
+document.addEventListener('input',ev=>{
+  if(ev.target.id!=='buscaMus')return;
+  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),q=norm(ev.target.value.trim());let n=0;
+  document.querySelectorAll('.mus').forEach(c=>{const ok=!q||norm(c.dataset.q).includes(q);c.style.display=ok?'':'none';if(ok)n++});
+  const v=document.getElementById('semMus');if(v)v.style.display=n?'none':'';
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="lS")logar()});
+if(REAL)liga();else render();
+</script>
+</body>
+</html>
