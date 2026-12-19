@@ -815,7 +815,7 @@ async function liga(){
     sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>sheet('<h2>Nova senha</h2><label class="f">Crie uma senha (6 ou mais caracteres)</label><input type="password" id="nS" autocomplete="new-password"><div id="erro"></div><div class="gap"><button class="btn" data-a="novaSenha">Salvar senha</button></div>'),600)});
     const {data:{session}}=await sb.auth.getSession();
     if(session)await entra(session.user.id);else{await pubMins();render()}
-  }catch(e){console.warn(e);a.innerHTML='<div class="login"><h1>Sem <i>conexão.</i></h1><p class="sub">Não foi possível falar com o servidor. Confira a internet.</p><button class="btn w" onclick="location.reload()">Tentar de novo</button></div>';return}
+  }catch(e){console.warn(e);a.innerHTML='<div class="login">'+(navigator.onLine?'<h1>Servidor <i>fora do ar.</i></h1><p class="sub">Sua internet está funcionando, mas o servidor do aplicativo não respondeu. Tente de novo em alguns minutos. Se continuar, avise a liderança.</p>':'<h1>Sem <i>conexão.</i></h1><p class="sub">Seu aparelho está sem internet. Confira o Wi-Fi ou os dados móveis.</p>')+'<button class="btn w" onclick="location.reload()">Tentar de novo</button></div>';return}
   setInterval(atualiza,20000);
   document.addEventListener('visibilitychange',atualiza);
 }
