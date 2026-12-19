@@ -1,0 +1,19 @@
+name: Manter o banco ativo
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  visita:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Visitar o banco do app
+        run: |
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 \
+            "https://uqftcitsnnzrmwhbroxz.supabase.co/rest/v1/ministerio?select=id&limit=1" \
+            -H "apikey: sb_publishable_pK57QbUHvy_F8gdgVIJGRw_abiDl2an" \
+            -H "Authorization: Bearer sb_publishable_pK57QbUHvy_F8gdgVIJGRw_abiDl2an")
+          echo "Resposta do banco: $codigo"
+          test "$codigo" = "200"
