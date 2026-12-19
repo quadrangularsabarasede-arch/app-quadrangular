@@ -165,6 +165,33 @@ nav button.on::before{display:none}
 .cifra{font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre;overflow-x:auto}
 pre.cifra{border:1px solid var(--linha);border-radius:10px;padding:12px;background:var(--preto);margin:0}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
+/* conversa da liderança */
+.cb{display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.cb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cb.on{background:var(--branco);color:var(--preto)}
+.cb.nv::after{content:"";position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--amar);box-shadow:0 0 8px var(--amar)}
+.salas{display:flex;gap:6px;padding:4px;border:1px solid var(--graf);border-radius:99px;margin-bottom:10px}
+.salas button{flex:1;min-height:40px;border-radius:99px;font-weight:500;color:var(--tx2);font-size:14px}
+.salas button.on{background:var(--graf);color:var(--tx)}
+.salas button i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amar);margin-left:4px}
+.chat{display:flex;flex-direction:column;gap:6px;padding-bottom:64px}
+.bal{max-width:84%;padding:8px 11px 6px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--linha);align-self:flex-start}
+.bal.eu{align-self:flex-end;background:var(--graf);border-color:var(--graf);border-radius:16px 16px 4px 16px}
+.bal .qm{font-size:12px;color:var(--amar);font-weight:600;margin-bottom:2px}
+.bal .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.bal img{max-width:100%;max-height:320px;border-radius:10px;display:block;margin-bottom:4px}
+.bal audio{width:230px;max-width:100%;height:40px;display:block}
+.bal .hm{font-family:var(--mono);font-size:10px;color:var(--tx2);text-align:right;margin-top:3px}
+.bal .hm button{color:var(--tx2);text-decoration:underline;margin-right:8px;font-size:10px;font-family:var(--mono)}
+.dia{align-self:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin:10px 0 4px}
+.comp{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;width:100%;max-width:480px;padding:0 14px;display:flex;gap:6px;align-items:flex-end;z-index:6}
+.comp textarea{flex:1;min-width:0;resize:none;height:44px;max-height:110px;border-radius:22px;padding:10px 14px;background:var(--elev);scrollbar-width:none;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.comp button{width:44px;height:44px;border-radius:50%;background:var(--elev);border:1px solid var(--graf);color:var(--tx);flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.comp button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.comp button.env{background:var(--branco);color:var(--preto);border-color:var(--branco)}
+.comp .grv{flex:1;height:44px;border-radius:22px;background:var(--elev);border:1px solid var(--no);color:var(--no);display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:500}
+.comp .grv b{width:9px;height:9px;border-radius:50%;background:var(--no);animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
 </style>
 </head>
 <body>
@@ -315,10 +342,12 @@ function render(){
   if(!eu()){a.innerHTML=vLogin();return}
   const p=eu();
   const tabs=[['inicio','🗓','Agenda'],['escala','✅','Escala'],['min','👥',pastor()?'Ministérios':'Ministério'],['avisos','📣','Avisos'],['perfil','👤',pastor()?'Gestão':'Perfil']];
-  const corpo={inicio:vInicio,min:vMins,escala:vEscala,avisos:vAvisos,perfil:vPerfil}[U.tab]();
-  a.innerHTML=`<header><div><small>${hojeC()} · ${esc(papelDe(p))}</small><b>Olá, <i>${esc(p.nome.replace(/^Pra?\. /,'').split(' ')[0])}</i></b></div>${btTema()}<button class="av" data-a="tab" data-t="perfil">${esc(p.nome.replace(/^Pra?\. /,'').slice(0,1))}</button></header>
+  if(U.tab==='chat'&&!podeChat())U.tab='inicio';
+  const corpo={inicio:vInicio,min:vMins,escala:vEscala,avisos:vAvisos,perfil:vPerfil,chat:vChat}[U.tab]();
+  a.innerHTML=`<header><div><small>${hojeC()} · ${esc(papelDe(p))}</small><b>Olá, <i>${esc(p.nome.replace(/^Pra?\. /,'').split(' ')[0])}</i></b></div>${btChat()}${btTema()}<button class="av" data-a="tab" data-t="perfil">${esc(p.nome.replace(/^Pra?\. /,'').slice(0,1))}</button></header>
   <main>${p.status==='pendente'?'<div class="aviso">Sua conta está aguardando aprovação da liderança. Por enquanto você só visualiza a agenda da igreja.</div>':''}${corpo}</main>
   <div class="dock"><nav>${tabs.map(([t,i,n])=>`<button class="${U.tab===t?'on':''}" data-a="tab" data-t="${t}"><span><svg viewBox="0 0 24 24">${IC[t]}</svg></span><em>${n}</em></button>`).join('')}</nav></div>`;
+  if(U.tab==='chat')fimChat();
   const fb=a.querySelector('.fab');if(fb)a.querySelector('.dock').appendChild(fb);
 }
 function vLogin(){
@@ -603,7 +632,7 @@ const A={
   zerar:()=>{S=vazio();fechar();toast('App vazio.')},
   editarPerfil:()=>{const p=eu();sheet(`<h2>Seus dados</h2><label class="f">Nome</label><input type="text" id="pfN" value="${esc(p.nome)}" autocomplete="name"><label class="f">Telefone</label><input type="tel" id="pfT" value="${esc(p.tel||'')}" autocomplete="tel" inputmode="tel"><div class="gap"><button class="btn g w" data-a="salvarPerfil">Salvar</button><button class="btn s w" data-a="fechar">Cancelar</button></div>`);return true},
   salvarPerfil:()=>{const p=eu(),n=$('#pfN').value.trim();if(!n){toast('Escreva seu nome.');return true}p.nome=n;p.tel=$('#pfT').value.trim();fechar();toast('Dados atualizados.')},
-  tab:({t})=>{U.tab=t;U.min=null;U.lista=false;U.aberto=null;window.scrollTo(0,0)},
+  tab:({t})=>{if(GRAV)GRAV.mr.stop();U.tab=t;U.min=null;U.lista=false;U.aberto=null;window.scrollTo(0,0)},
   dia:x=>{U.dia=x.d},
   modo:({m})=>{U.modo=m;U.mes=0;U.dia=d(0)},
   mes:({n})=>{U.mes=(U.mes||0)+ +n},
@@ -781,11 +810,11 @@ async function atualiza(){
 }
 async function pubMins(){S=vazio();BASE=null;try{const {data}=await sb.from('ministerio').select('id,nome,descricao,cor,criado').order('criado');S.ministerios=(data||[]).map(m=>({id:m.id,nome:m.nome,desc:m.descricao,cor:m.cor}))}catch(e){}}
 async function entra(id){
-  S.eu=id;ver++;await puxa();
+  S.eu=id;ver++;await puxa();CHAT={geral:[],lideres:[]};URLS={};await chatPuxa();
   if(!P(id))return sairReal('Esta conta não existe mais. Fale com a liderança.');
   U={tab:'inicio',dia:d(0),min:null,aberto:null};window.scrollTo(0,0);render();
 }
-async function sairReal(msg){try{await sb.auth.signOut()}catch(e){}await pubMins();fechar();render();if(msg)toast(msg)}
+async function sairReal(msg){CHAT={geral:[],lideres:[]};URLS={};try{await sb.auth.signOut()}catch(e){}await pubMins();fechar();render();if(msg)toast(msg)}
 const erroAuth=e=>{const m=(e&&e.message||'').toLowerCase();return m.includes('invalid login')?'E-mail ou senha incorretos.':m.includes('not confirmed')?'Confirme seu e-mail pelo link que enviamos e tente de novo.':m.includes('already registered')?'Este e-mail já tem conta. Use Entrar.':m.includes('password')?'A senha precisa ter 6 ou mais caracteres.':m.includes('rate')||m.includes('security purposes')?'Muitas tentativas. Espere um minuto e tente de novo.':m.includes('valid')&&m.includes('email')?'Confira o e-mail digitado.':'Não foi possível concluir. Confira a internet e tente de novo.'};
 const erroEm=(s,t)=>{const e=$(s);if(e)e.innerHTML=t?`<div class="erro">${t}</div>`:''};
 async function logar(){
@@ -823,9 +852,128 @@ async function liga(){
     const {data:{session}}=await sb.auth.getSession();
     if(session)await entra(session.user.id);else{await pubMins();render()}
   }catch(e){console.warn(e);a.innerHTML='<div class="login">'+(navigator.onLine?'<h1>Servidor <i>fora do ar.</i></h1><p class="sub">Sua internet está funcionando, mas o servidor do aplicativo não respondeu. Tente de novo em alguns minutos. Se continuar, avise a liderança.</p>':'<h1>Sem <i>conexão.</i></h1><p class="sub">Seu aparelho está sem internet. Confira o Wi-Fi ou os dados móveis.</p>')+'<button class="btn w" onclick="location.reload()">Tentar de novo</button></div>';return}
-  setInterval(atualiza,20000);
+  setInterval(atualiza,20000);setInterval(()=>chatTick(),4000);setInterval(()=>chatTick(true),20000);
   document.addEventListener('visibilitychange',atualiza);
 }
+/* ---------- conversa da liderança: duas salas, fora da sincronização geral ---------- */
+const SALAS={geral:['Liderança geral','Só a liderança geral (pastores) vê esta conversa.'],lideres:['Líderes','Liderança geral e líderes de ministério veem esta conversa.']};
+const ICC={chat:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/>',foto:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',envia:'<path d="M4 12l16-8-6 16-3-6.5z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const svgC=k=>`<svg viewBox="0 0 24 24">${ICC[k]}</svg>`;
+let CHAT={geral:[],lideres:[]},URLS={},GRAV=null,PINT='';
+const CK=KEY+'-chat',LK=KEY+'-lido-';
+const salasMinhas=()=>{const p=eu();if(!p||p.status!=='ativo')return [];return pastor()?['geral','lideres']:ehLider(p.id)?['lideres']:[]};
+const podeChat=()=>salasMinhas().length>0;
+const lido=()=>{try{return JSON.parse(localStorage.getItem(LK+S.eu))||{}}catch(e){return {}}};
+const marcaLido=s=>{const l=lido(),u=CHAT[s][CHAT[s].length-1];if(!u)return;l[s]=u.criado;try{localStorage.setItem(LK+S.eu,JSON.stringify(l))}catch(e){}};
+const novas=s=>{const l=lido()[s]||'';return CHAT[s].filter(m=>m.autor!==S.eu&&m.criado>l).length};
+const btChat=()=>podeChat()?`<button class="av cb${U.tab==='chat'?' on':''}${U.tab!=='chat'&&salasMinhas().some(novas)?' nv':''}" data-a="tab" data-t="chat" aria-label="Conversa da liderança" title="Conversa da liderança">${svgC('chat')}</button>`:'';
+const bolinha=()=>{const b=$('.cb');if(b)b.classList.toggle('nv',U.tab!=='chat'&&salasMinhas().some(novas))};
+const chatSalva=()=>{try{localStorage.setItem(CK,JSON.stringify(CHAT))}catch(e){toast('Sem espaço neste aparelho para guardar a mídia.')}};
+function chatCarrega(){
+  try{const c=JSON.parse(localStorage.getItem(CK));if(c&&c.geral&&c.lideres){CHAT=c;return}}catch(e){}
+  const ps=S.pessoas.filter(x=>x.papel==='pastor'&&x.status==='ativo'),ls=S.pessoas.filter(x=>x.papel!=='pastor'&&ehLider(x.id)),h=n=>new Date(Date.now()-n*60000).toISOString();
+  if(ps.length>1){CHAT.geral.push({id:'c1',sala:'geral',autor:ps[1].id,tipo:'texto',texto:'Paz! Precisamos alinhar a escala do culto de domingo.',criado:h(95)},{id:'c2',sala:'geral',autor:ps[0].id,tipo:'texto',texto:'Amém. Falo com os líderes ainda hoje.',criado:h(90)})}
+  if(ps.length&&ls.length){CHAT.lideres.push({id:'c3',sala:'lideres',autor:ps[0].id,tipo:'texto',texto:'Líderes, reunião geral na quinta às 19h30 no templo.',criado:h(60)},{id:'c4',sala:'lideres',autor:ls[0].id,tipo:'texto',texto:'Combinado, pastor. O louvor estará presente.',criado:h(52)})}
+}
+function midiaUrl(m){
+  if(!REAL)return m.midia||'';
+  if(m.midia in URLS)return URLS[m.midia];
+  URLS[m.midia]='';
+  sb.storage.from('chat').createSignedUrl(m.midia,21600).then(({data})=>{if(data&&data.signedUrl){URLS[m.midia]=data.signedUrl;pintaChat()}}).catch(()=>{});
+  return '';
+}
+function baloes(){
+  const l=CHAT[U.sala]||[];if(!l.length)return '<div class="vazio">Nenhuma mensagem ainda. Comece a conversa.</div>';
+  let dia='',h='';
+  l.forEach(m=>{
+    const dt=new Date(m.criado),dd=iso(dt);
+    if(dd!==dia){dia=dd;h+=`<div class="dia">${dd===d(0)?'Hoje':dd===d(-1)?'Ontem':fmt(dd)}</div>`}
+    const meu=m.autor===S.eu,a=P(m.autor),src=m.midia?midiaUrl(m):'';
+    h+=`<div class="bal${meu?' eu':''}">${meu?'':`<div class="qm">${esc(a?a.nome:'Conta removida')}</div>`}${m.tipo==='img'?(src?`<img src="${esc(src)}" alt="Imagem enviada">`:'<div class="sub">Carregando imagem…</div>'):m.tipo==='audio'?(src?`<audio controls preload="metadata" src="${esc(src)}"></audio>`:'<div class="sub">Carregando áudio…</div>'):''}${m.texto?`<div class="tx">${esc(m.texto)}</div>`:''}<div class="hm">${meu||pastor()?`<button data-a="chatApaga" data-id="${esc(m.id)}">apagar</button>`:''}${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}</div></div>`;
+  });
+  return h;
+}
+const compHtml=()=>GRAV?`<button data-a="gravCancela" aria-label="Cancelar gravação">${svgC('x')}</button><div class="grv"><b></b>Gravando <span id="gT">0:00</span></div><button class="env" data-a="gravEnvia" aria-label="Enviar áudio">${svgC('envia')}</button>`:`<button data-a="chatFoto" aria-label="Enviar imagem">${svgC('foto')}</button><textarea id="cTx" rows="1" placeholder="Mensagem" aria-label="Mensagem">${esc(U.rasc||'')}</textarea><button data-a="gravIni" aria-label="Gravar áudio">${svgC('mic')}</button><button class="env" data-a="chatEnvia" aria-label="Enviar mensagem">${svgC('envia')}</button>`;
+const pintaComp=()=>{const c=$('#comp');if(c)c.innerHTML=compHtml()};
+const fimChat=()=>setTimeout(()=>window.scrollTo(0,document.documentElement.scrollHeight),30);
+function pintaChat(forca){
+  const e=$('#cmsgs');if(!e||U.tab!=='chat')return;
+  const l=CHAT[U.sala]||[],sig=U.sala+'|'+l.length+'|'+(l.length?l[l.length-1].id:'')+'|'+l.filter(m=>m.midia&&midiaUrl(m)).length;
+  if(sig===PINT&&!forca)return;
+  if(!forca&&[...e.querySelectorAll('audio')].some(a=>!a.paused))return;
+  const perto=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-160;
+  PINT=sig;e.innerHTML=baloes();marcaLido(U.sala);
+  if(forca||perto)fimChat();
+}
+function vChat(){
+  const ss=salasMinhas();if(!ss.length)return '<div class="vazio">A conversa é só para a liderança geral e os líderes de ministério.</div>';
+  if(!ss.includes(U.sala))U.sala=ss[0];
+  marcaLido(U.sala);PINT='';
+  return `<h2>Conversa</h2>${ss.length>1?`<div class="salas">${ss.map(s=>`<button class="${U.sala===s?'on':''}" data-a="sala" data-s="${s}">${SALAS[s][0]}${U.sala!==s&&novas(s)?'<i></i>':''}</button>`).join('')}</div>`:''}<div class="sub" style="margin-bottom:6px">${SALAS[U.sala][1]}</div><div class="chat" id="cmsgs">${baloes()}</div><div class="comp" id="comp">${compHtml()}</div><input type="file" id="cImg" accept="image/*" hidden>`;
+}
+async function chatPuxa(){
+  if(!REAL||!sb||!S.eu||!podeChat())return false;
+  try{
+    const {data,error}=await sb.from('mensagem').select('*').order('criado',{ascending:false}).limit(200);
+    if(error)return false;
+    const n={geral:[],lideres:[]};data.reverse().forEach(m=>{if(n[m.sala])n[m.sala].push(m)});
+    const mudou=JSON.stringify(n)!==JSON.stringify(CHAT);CHAT=n;return mudou;
+  }catch(e){return false}
+}
+async function chatTick(sempre){
+  if(!REAL||document.hidden||!S.eu||(U.tab!=='chat'&&!sempre))return;
+  if(await chatPuxa()){if(U.tab==='chat'){pintaChat();const b=$('.salas');if(b)b.querySelectorAll('button').forEach(x=>{const s=x.dataset.s,i=x.querySelector('i');if(s!==U.sala&&novas(s)&&!i)x.insertAdjacentHTML('beforeend','<i></i>')})}else bolinha()}
+}
+async function chatManda(tipo,texto,blob,ext){
+  const sala=U.sala,id=uid()+Date.now().toString(36);
+  if(!REAL){
+    let midia=null;if(blob)midia=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
+    CHAT[sala].push({id,sala,autor:S.eu,tipo,texto:texto||'',midia,criado:new Date().toISOString()});chatSalva();pintaChat(true);return;
+  }
+  try{
+    let midia=null;
+    if(blob){midia=sala+'/'+id+'.'+ext;toast('Enviando…');const u=await sb.storage.from('chat').upload(midia,blob,{contentType:blob.type||undefined});if(u.error)throw u.error}
+    const r=await sb.from('mensagem').insert({id,sala,autor:S.eu,tipo,texto:texto||'',midia});if(r.error)throw r.error;
+    await chatPuxa();pintaChat(true);
+  }catch(e){console.warn(e);toast('Não deu para enviar. Tente de novo.')}
+}
+async function chatApagaJa(id){
+  const m=[...CHAT.geral,...CHAT.lideres].find(x=>x.id===id);if(!m||!(m.autor===S.eu||pastor()))return;
+  if(!REAL){CHAT[m.sala]=CHAT[m.sala].filter(x=>x.id!==id);chatSalva();pintaChat(true);return}
+  try{const r=await sb.from('mensagem').delete().eq('id',id);if(r.error)throw r.error;if(m.midia)sb.storage.from('chat').remove([m.midia]).catch(()=>{});await chatPuxa();pintaChat(true)}catch(e){toast('Não deu para apagar. Tente de novo.')}
+}
+function chatImg(f){
+  if(!f||!f.type.startsWith('image/'))return;
+  const tx=$('#cTx'),leg=tx?tx.value.trim():'';if(tx){tx.value='';U.rasc=''}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>{if(b)chatManda('img',leg,b,'jpg');else toast('Não deu para ler esta imagem.')},'image/jpeg',.8)};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('Não deu para ler esta imagem.')};im.src=u;
+}
+async function gravIni(){
+  if(GRAV)return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Este aparelho não grava áudio pelo navegador.');return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const tipo=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const mr=new MediaRecorder(st,tipo?{mimeType:tipo}:{}),ped=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)ped.push(e.data)};
+    const g={mr,envia:false,ini:Date.now()};
+    g.t=setInterval(()=>{const s=Math.floor((Date.now()-g.ini)/1000),e=$('#gT');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=180){g.envia=true;mr.stop()}},500);
+    mr.onstop=()=>{clearInterval(g.t);st.getTracks().forEach(x=>x.stop());GRAV=null;pintaComp();if(g.envia&&ped.length){const b=new Blob(ped,{type:(mr.mimeType||tipo||'audio/webm').split(';')[0]});chatManda('audio','',b,b.type.includes('mp4')?'m4a':'webm')}};
+    GRAV=g;mr.start();pintaComp();
+  }catch(e){toast('Libere o microfone para gravar áudio.')}
+}
+Object.assign(A,{
+  sala:({s})=>{if(SALAS[s])U.sala=s},
+  chatEnvia:()=>{const e=$('#cTx');if(!e)return true;const t=e.value.trim();if(!t)return true;e.value='';U.rasc='';chatManda('texto',t);e.focus();return true},
+  chatFoto:()=>{const i=$('#cImg');if(i)i.click();return true},
+  gravIni:()=>{gravIni();return true},
+  gravEnvia:()=>{if(GRAV){GRAV.envia=true;GRAV.mr.stop()}return true},
+  gravCancela:()=>{if(GRAV)GRAV.mr.stop();return true},
+  chatApaga:({id})=>{sheet(`<h2>Apagar mensagem?</h2><div class="sub">Ela some para todos da conversa.</div><div class="gap"><button class="btn x w" data-a="chatApagaSim" data-id="${esc(id)}">Apagar</button><button class="btn s w" data-a="fechar">Cancelar</button></div>`);return true},
+  chatApagaSim:({id})=>{fechar();chatApagaJa(id);return true}
+});
+if(!REAL)chatCarrega();
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-a]');if(!t||!A[t.dataset.a])return;
   const mantem=A[t.dataset.a](t.dataset);
@@ -833,6 +981,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{
   const t=ev.target;
+  if(t.id==='cImg'){chatImg(t.files[0]);t.value='';return}
   if(t.id==='fM'&&!pastor()){sheetForm('',t.value);return}
   if(t.id==='fM'){const c=document.querySelector(`.fAr[value="${t.value}"]`);if(c)c.checked=true;return}
   if(t.id==='outro'&&t.value){A.entrar({id:t.value});save();render();return}
@@ -847,6 +996,7 @@ document.addEventListener('change',ev=>{
   }
 });
 document.addEventListener('input',ev=>{
+  if(ev.target.id==='cTx'){U.rasc=ev.target.value;return}
   if(ev.target.id!=='buscaMus')return;
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),q=norm(ev.target.value.trim());let n=0;
   document.querySelectorAll('.mus').forEach(c=>{const ok=!q||norm(c.dataset.q).includes(q);c.style.display=ok?'':'none';if(ok)n++});
